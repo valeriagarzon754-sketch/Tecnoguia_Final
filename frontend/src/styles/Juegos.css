@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.juegos-pagina {
+  --azul-oscuro: #0b2a5b;
+  --azul-hover: #0d3576;
+  --naranja: #f97316;
+  --naranja-oscuro: #ea580c;
+
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 50%, #eff6ff 100%);
+  color: #1f2937;
+}
+
+.juegos-pagina *,
+.juegos-pagina *::before,
+.juegos-pagina *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.juegos-header {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--azul-oscuro), #163f82);
+  color: white;
+}
+
+.juegos-deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.juegos-deco--arriba {
+  top: -80px;
+  right: -80px;
+  width: 256px;
+  height: 256px;
+  background: rgba(96, 165, 250, 0.14);
+}
+
+.juegos-deco--abajo {
+  bottom: -128px;
+  left: -80px;
+  width: 288px;
+  height: 288px;
+  background: rgba(251, 146, 60, 0.14);
+}
+
+.juegos-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--naranja), #fb923c);
+}
+
+.juegos-header-contenido {
+  position: relative;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 18px 24px 22px;
+}
+
+.juegos-btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.juegos-btn-volver:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateX(-3px);
+}
+
+.juegos-titulo-bloque {
+  text-align: center;
+}
+
+.juegos-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 26px;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+
+.juegos-titulo-bloque h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.juegos-titulo-bloque p {
+  max-width: 672px;
+  margin: 8px auto 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #dbeafe;
+}
+
+/* CONTENIDO */
+.juegos-contenedor {
+  flex: 1;
+  padding: 24px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1152px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.juegos-intro {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.juegos-etiqueta {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: var(--naranja-oscuro);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.juegos-intro h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+}
+
+.juegos-intro p {
+  margin: 6px auto 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.juegos-acciones-intro {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.juegos-btn-chispa {
+  background: var(--naranja);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(249, 115, 22, 0.25);
+  transition: all 0.2s ease;
+}
+
+.juegos-btn-chispa:hover {
+  background: var(--naranja-oscuro);
+  transform: translateY(-2px);
+}
+
+.juegos-contador-progreso {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.juegos-contador-progreso strong {
+  color: var(--azul-oscuro);
+}
+
+.juegos-banner-sugerencia {
+  margin: 14px auto 0;
+  max-width: 560px;
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.juegos-link-directo {
+  background: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.juegos-link-directo:hover {
+  background: var(--azul-hover);
+}
+
+/* GRID Y TARJETAS */
+.juegos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 768px) {
+  .juegos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .juegos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.juegos-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: white;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(11, 42, 91, 0.06);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.juegos-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #cbd5e1;
+}
+
+.juegos-card--azul::before { background: #2563eb; }
+.juegos-card--morado::before { background: #9333ea; }
+.juegos-card--verde::before { background: #16a34a; }
+
+.juegos-card:hover {
+  transform: translateY(-6px);
+  border-color: #93c5fd;
+  box-shadow: 0 18px 30px rgba(11, 42, 91, 0.14);
+}
+
+.juegos-card--sugerida {
+  border-color: var(--naranja);
+  background: #fffcf9;
+  box-shadow: 0 14px 28px rgba(249, 115, 22, 0.18);
+}
+
+.juegos-card--sugerida::before {
+  background: linear-gradient(90deg, var(--naranja), #fbbf24);
+}
+
+.juegos-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.juegos-icono {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 28px;
+  transition: transform 0.25s ease;
+}
+
+.juegos-card:hover .juegos-icono {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.juegos-icono--azul { background: #dbeafe; }
+.juegos-icono--morado { background: #f3e8ff; }
+.juegos-icono--verde { background: #dcfce7; }
+
+.juegos-tag-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.juegos-cuadritos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.juegos-cuadrito {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+}
+
+.juegos-cuadrito--rojo { background: #ef4444; }
+.juegos-cuadrito--azul { background: #3b82f6; }
+.juegos-cuadrito--verde { background: #22c55e; }
+.juegos-cuadrito--amarillo { background: #facc15; }
+
+.juegos-estado {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.juegos-estado--visto {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.juegos-estado--sugerido {
+  background: #ffedd5;
+  color: var(--naranja-oscuro);
+}
+
+.juegos-card-titulo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+}
+
+.juegos-card-texto {
+  flex-grow: 1;
+  margin: 0 0 20px;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.juegos-btn-jugar {
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.juegos-btn-jugar:hover {
+  background: var(--azul-hover);
+  box-shadow: 0 10px 18px rgba(11, 42, 91, 0.22);
+}
+
+.juegos-card--sugerida .juegos-btn-jugar {
+  background: var(--naranja);
+}
+
+.juegos-card--sugerida .juegos-btn-jugar:hover {
+  background: var(--naranja-oscuro);
+}
+
+.juegos-btn-jugar:active {
+  transform: scale(0.97);
+}
+
+.juegos-btn-jugar span {
+  margin-left: 8px;
+}
+
+/* FOOTER */
+.juegos-footer {
+  flex-shrink: 0;
+  padding: 14px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+@media (max-width: 640px) {
+  .juegos-titulo-bloque h1 {
+    font-size: 28px;
+  }
+}

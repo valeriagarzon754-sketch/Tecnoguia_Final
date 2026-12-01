@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.pareja-pagina {
+  --azul-oscuro: #0b2a5b;
+  --azul-hover: #0d3576;
+  --naranja: #fb923c;
+  --verde: #22c55e;
+
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 50%, #faf5ff 100%);
+  color: #1f2937;
+}
+
+.pareja-pagina *,
+.pareja-pagina *::before,
+.pareja-pagina *::after {
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.pareja-encabezado {
+  flex-shrink: 0;
+  background: var(--azul-oscuro);
+  color: white;
+  padding: 14px 24px 16px;
+  border-bottom: 4px solid var(--naranja);
+}
+
+.pareja-btn-volver {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pareja-btn-volver:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pareja-titulo {
+  text-align: center;
+}
+
+.pareja-icono-titulo {
+  font-size: 30px;
+}
+
+.pareja-titulo h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pareja-titulo p {
+  font-size: 15px;
+  color: #dbeafe;
+  margin-top: 4px;
+}
+
+/* CONTENIDO */
+.pareja-contenido {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 5%;
+}
+
+/* ESTADÍSTICAS */
+.pareja-stats {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pareja-stat {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding: 8px;
+  text-align: center;
+}
+
+.pareja-stat span {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.pareja-stat strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.pareja-verde {
+  color: var(--verde) !important;
+}
+
+/* TABLERO: 4 columnas x 4 filas, llena el espacio disponible */
+.pareja-tablero {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* CARTA */
+.pareja-carta {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.pareja-carta-interior {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.pareja-carta.volteada .pareja-carta-interior {
+  transform: rotateY(180deg);
+}
+
+.pareja-cara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+}
+
+.pareja-frente {
+  background: var(--azul-oscuro);
+  color: white;
+  font-size: 28px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.pareja-atras {
+  transform: rotateY(180deg);
+  background: white;
+  border: 2px solid #e5e7eb;
+  color: var(--azul-oscuro);
+  font-size: clamp(16px, 2.6vh, 26px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.pareja-carta.encontrada .pareja-atras {
+  border-color: var(--verde);
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.pareja-carta:hover .pareja-frente {
+  background: var(--azul-hover);
+}
+
+/* MENSAJE Y BOTÓN */
+.pareja-mensaje {
+  flex-shrink: 0;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pareja-mensaje p {
+  margin: 0;
+}
+
+.pareja-reiniciar {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.pareja-btn-reiniciar {
+  padding: 10px 22px;
+  background: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pareja-btn-reiniciar:hover {
+  background: var(--azul-hover);
+}
+
+/* MÓVIL */
+@media (max-width: 640px) {
+  .pareja-pagina {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .pareja-tablero {
+    grid-template-rows: none;
+    grid-auto-rows: 110px;
+  }
+}

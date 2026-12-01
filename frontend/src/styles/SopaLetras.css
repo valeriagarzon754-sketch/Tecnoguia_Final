@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.sopa-pagina {
+  --azul-oscuro: #0b2a5b;
+  --azul-hover: #0d3576;
+  --naranja: #fb923c;
+  --verde: #22c55e;
+
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 50%, #eff6ff 100%);
+  color: #1f2937;
+}
+
+.sopa-pagina *,
+.sopa-pagina *::before,
+.sopa-pagina *::after {
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.sopa-encabezado {
+  flex-shrink: 0;
+  position: relative;
+  background: var(--azul-oscuro);
+  color: white;
+  padding: 14px 24px 18px;
+  border-bottom: 4px solid var(--naranja);
+}
+
+.sopa-btn-volver {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sopa-btn-volver:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sopa-titulo {
+  text-align: center;
+}
+
+.sopa-icono-titulo {
+  font-size: 30px;
+}
+
+.sopa-titulo h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sopa-titulo p {
+  font-size: 15px;
+  color: #dbeafe;
+  margin-top: 4px;
+}
+
+/* CONTENIDO */
+.sopa-contenido {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 5%;
+}
+
+/* ESTADÍSTICAS */
+.sopa-stats {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sopa-stat {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding: 10px;
+  text-align: center;
+}
+
+.sopa-stat span {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.sopa-stat strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.sopa-alerta {
+  color: #f97316 !important;
+}
+
+/* JUEGO */
+.sopa-juego {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+}
+
+.sopa-tablero-caja {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 14px;
+}
+
+.sopa-tablero {
+  width: min(100%, calc(100vh - 330px));
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.sopa-celda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: clamp(12px, 2vh, 18px);
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  cursor: pointer;
+  user-select: none;
+  transition: 0.15s ease;
+}
+
+.sopa-celda:hover {
+  transform: scale(1.08);
+  background: #dbeafe;
+}
+
+.sopa-celda.seleccionada {
+  background: var(--azul-oscuro);
+  color: white;
+  transform: scale(1.05);
+}
+
+.sopa-celda.encontrada {
+  background: var(--verde);
+  color: white;
+}
+
+.sopa-ayuda {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* LISTA DE PALABRAS */
+.sopa-lista {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.sopa-lista h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.sopa-palabras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sopa-palabra {
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #334155;
+}
+
+.sopa-palabra.encontrada {
+  color: var(--verde);
+  text-decoration: line-through;
+  background: #ecfdf5;
+}
+
+.sopa-mensaje {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sopa-mensaje.ok {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.sopa-mensaje.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.sopa-btn-jugar {
+  margin-top: auto;
+  padding: 12px;
+  background: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sopa-btn-jugar:hover {
+  background: var(--azul-hover);
+}
+
+/* MÓVIL: una columna con desplazamiento normal */
+@media (max-width: 800px) {
+  .sopa-pagina {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .sopa-juego {
+    grid-template-columns: 1fr;
+  }
+
+  .sopa-tablero {
+    width: min(100%, 90vw);
+  }
+
+  .sopa-lista {
+    overflow: visible;
+  }
+}

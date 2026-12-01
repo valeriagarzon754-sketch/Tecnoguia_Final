@@ -1,0 +1,375 @@
+/* src/styles/inicio-usuario.css */
+
+/* ---------- Fondo con luces suaves ---------- */
+.dashboard-container {
+  font-family: var(--fuente);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(59, 130, 246, 0.12), transparent 30%),
+    radial-gradient(circle at 92% 18%, rgba(240, 122, 42, 0.14), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(30, 77, 140, 0.10), transparent 40%),
+    var(--fondo);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.dashboard-container *,
+.dashboard-container *::before,
+.dashboard-container *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Encabezado ---------- */
+.dashboard-header {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: linear-gradient(120deg, #0b2456, #1e4d8c, #0b2456);
+  color: #fff;
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 30px rgba(11, 36, 86, 0.25);
+}
+
+/* Línea naranja estática */
+.dashboard-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f07a2a, #ffd166, #f07a2a);
+}
+
+/* Destello decorativo estático */
+.dashboard-header::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: 120px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.header-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #bfdbfe;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dashboard-header h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 26px;
+  margin-top: 5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dashboard-header h1 span {
+  background: linear-gradient(90deg, #ffb067, #ffd166, #ffb067);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard-header p {
+  position: relative;
+  z-index: 1;
+  color: #d6e2f8;
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.btn-cerrar {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cerrar:hover {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  box-shadow: 0 8px 18px rgba(240, 122, 42, 0.4);
+}
+
+/* ---------- Estructura principal ---------- */
+.dashboard-body {
+  display: flex;
+  flex: 1;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* ---------- Barra lateral ---------- */
+.dashboard-sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  height: fit-content;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--naranja);
+  box-shadow: 0 10px 28px rgba(11, 36, 86, 0.09);
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  background: var(--fondo);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--azul-900);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+/* Brillo estático (sin animación) */
+.sidebar-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.sidebar-item:hover {
+  background: var(--azul-claro);
+  border-color: #bcd3f5;
+  color: var(--azul);
+  box-shadow: 0 6px 16px rgba(30, 77, 140, 0.15);
+}
+
+.sidebar-icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* ---------- Área de contenido ---------- */
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 28px 30px;
+  border: 1px solid var(--borde);
+  box-shadow: 0 10px 28px rgba(11, 36, 86, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.content-title h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--azul-900);
+  margin-bottom: 6px;
+}
+
+.content-title p {
+  color: var(--texto-suave);
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+/* ---------- Tarjetas principales ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.main-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 40%, #f5f8ff);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--sombra-suave);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Franja superior estática */
+.main-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--azul), var(--naranja), var(--azul));
+}
+
+/* Halo de luz estático */
+.main-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at center, rgba(240, 122, 42, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.main-card:hover,
+.main-card:focus-visible {
+  border-color: var(--azul);
+  box-shadow: 0 20px 40px rgba(11, 36, 86, 0.2);
+  outline: none;
+}
+
+.main-card:hover::after {
+  opacity: 1;
+}
+
+.card-icon {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--azul-claro), #fff);
+  color: var(--azul);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 16px rgba(30, 77, 140, 0.18);
+}
+
+.main-card h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--azul-900);
+  margin-bottom: 8px;
+}
+
+.main-card p {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--texto-suave);
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.card-btn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 46px;
+  background: linear-gradient(90deg, var(--naranja), #ff9a4d);
+  color: #fff;
+  border: none;
+  padding: 11px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(240, 122, 42, 0.3);
+  transition: box-shadow 0.2s;
+}
+
+.main-card:hover .card-btn {
+  box-shadow: 0 10px 20px rgba(240, 122, 42, 0.45);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .dashboard-body {
+    flex-direction: column;
+    padding: 14px;
+  }
+  .dashboard-sidebar {
+    width: 100%;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-content {
+    padding: 22px 16px;
+  }
+  .dashboard-header::before {
+    display: none;
+  }
+}

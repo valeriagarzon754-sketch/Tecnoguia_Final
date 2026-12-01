@@ -1,0 +1,21 @@
+IMÁGENES DE LOS TUTORIALES
+==========================
+Pon aquí una imagen (jpg o png) por tutorial, con EXACTAMENTE este nombre:
+
+whatsapp-nota-de-voz.jpg
+whatsapp-videollamada.jpg
+whatsapp-enviar-foto.jpg
+whatsapp-silenciar-chat.jpg
+facebook-ver-publicaciones.jpg
+facebook-reaccionar.jpg
+facebook-responder-comentario.jpg
+instagram-ver-historias.jpg
+instagram-me-gusta.jpg
+tiktok-ver-videos.jpg
+tiktok-me-gusta.jpg
+youtube-buscar-video.jpg
+youtube-suscribirse.jpg
+
+Recomendado: 800 x 450 px (horizontal), menos de 300 KB.
+Si una imagen no existe, la tarjeta muestra el icono automáticamente.
+Los cambios se ven al recargar la página, sin reiniciar el frontend.

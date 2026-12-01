@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Panel izquierdo (PanelMarca) */
+.login-info {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e4d8c 0%, #0b2456 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.login-info::before,
+.login-info::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+.login-info::before {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  left: -80px;
+}
+.login-info::after {
+  width: 260px;
+  height: 260px;
+  bottom: -110px;
+  right: -90px;
+}
+.login-info-content {
+  position: relative;
+  text-align: center;
+  max-width: 440px;
+}
+.login-logo {
+  width: 220px;          /* ajusta a tu tamaño */
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+.login-info h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 24px 0 12px;
+}
+.login-divider {
+  width: 40px;
+  height: 3px;
+  background: #f07a2a;
+  margin: 0 auto 20px;
+  border-radius: 2px;
+}
+.login-info p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Panel derecho (FormularioLogin) */
+.login-form-side {
+  flex: 1;
+  background: #f4f6fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.login-card {
+  width: 100%;
+  max-width: 352px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px 32px 28px;
+  border-top: 4px solid #f07a2a;
+  box-shadow: 0 10px 30px rgba(15, 35, 70, 0.08);
+  font-family: "Poppins", sans-serif;
+}
+.login-card h2 {
+  font-size: 1.7rem;
+  color: #0b2456;
+  margin: 0 0 4px;
+}
+.login-subtitle {
+  color: #6b7a90;
+  font-size: 0.85rem;
+  margin: 0 0 24px;
+}
+.login-card label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #0b2456;
+  margin: 14px 0 6px;
+}
+.login-card input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d5e0f2;
+  border-radius: 8px;
+  background: #e8f0fc;
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+}
+.login-card input:focus {
+  border-color: #1e4d8c;
+  background: #fff;
+}
+
+/* Campo de contraseña (CampoContrasena) */
+.login-password {
+  position: relative;
+}
+.login-password input {
+  padding-right: 40px;
+}
+.login-eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #1e4d8c;
+  cursor: pointer;
+  display: flex;
+  padding: 4px;
+}
+
+/* Botones */
+.login-btn-primary,
+.login-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.login-btn-primary {
+  background: #1e4d8c;
+  color: #fff;
+  border: none;
+  margin-top: 22px;
+}
+.login-btn-primary:hover {
+  background: #163a6b;
+}
+.login-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.login-btn-secondary {
+  background: #fff;
+  color: #f07a2a;
+  border: 1px solid #f07a2a;
+}
+.login-btn-secondary:hover {
+  background: #fff6ef;
+}
+
+.login-forgot {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0b2456;
+  text-decoration: none;
+}
+.login-error {
+  color: #c0392b;
+  font-size: 0.8rem;
+  margin: 12px 0 0;
+}
+.login-footer {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #9aa6b8;
+  margin: 24px 0 0;
+  line-height: 1.5;
+}
+.main-content:has(.login-page) {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+
+/* Pantallas pequeñas: los paneles se apilan */
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column;
+  }
+  .login-info {
+    padding: 40px 20px;
+  }
+  .login-info h1 {
+    font-size: 2rem;
+  }
+}
+/* ---------- Login con celular ---------- */
+.login-aviso { color: #1e7a3a; font-size: 0.85rem; margin-top: 12px; }
+.login-aviso-prueba {
+  background: #fff7e6;
+  border: 1px dashed #f07a2a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+.login-link {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: #1e4d8c;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: underline;
+}
+.login-card-alt { display: flex; justify-content: center; padding: 8px; }

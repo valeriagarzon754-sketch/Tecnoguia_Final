@@ -1,0 +1,82 @@
+{
+  "tutoriales": [
+    {
+      "slug": "whatsapp-nota-de-voz",
+      "red": "WhatsApp",
+      "titulo": "Enviar una nota de voz",
+      "descripcion": "Hable en lugar de escribir y envíe su mensaje."
+    },
+    {
+      "slug": "whatsapp-videollamada",
+      "red": "WhatsApp",
+      "titulo": "Hacer una videollamada",
+      "descripcion": "Vea y hable con su familia desde el celular."
+    },
+    {
+      "slug": "whatsapp-enviar-foto",
+      "red": "WhatsApp",
+      "titulo": "Enviar una foto",
+      "descripcion": "Comparta una foto de su día con sus seres queridos."
+    },
+    {
+      "slug": "whatsapp-silenciar-chat",
+      "red": "WhatsApp",
+      "titulo": "Silenciar una conversación",
+      "descripcion": "Deje de recibir sonidos de un grupo que no le interesa."
+    },
+    {
+      "slug": "facebook-ver-publicaciones",
+      "red": "Facebook",
+      "titulo": "Ver las publicaciones de su familia",
+      "descripcion": "Vea lo que comparten sus seres queridos."
+    },
+    {
+      "slug": "facebook-reaccionar",
+      "red": "Facebook",
+      "titulo": "Reaccionar a una publicación",
+      "descripcion": "Demuestre que le gusta lo que comparten sus familiares."
+    },
+    {
+      "slug": "facebook-responder-comentario",
+      "red": "Facebook",
+      "titulo": "Responder un comentario",
+      "descripcion": "Conteste a sus familiares y amigos debajo de sus fotos."
+    },
+    {
+      "slug": "instagram-ver-historias",
+      "red": "Instagram",
+      "titulo": "Ver las historias de su familia",
+      "descripcion": "Mire los momentos del día que comparten sus nietos."
+    },
+    {
+      "slug": "instagram-me-gusta",
+      "red": "Instagram",
+      "titulo": "Dar me gusta a una foto",
+      "descripcion": "Muestre su cariño con un toque doble en las fotos."
+    },
+    {
+      "slug": "tiktok-ver-videos",
+      "red": "TikTok",
+      "titulo": "Ver videos cortos",
+      "descripcion": "Descubra videos divertidos y pase al siguiente con un deslizar."
+    },
+    {
+      "slug": "tiktok-me-gusta",
+      "red": "TikTok",
+      "titulo": "Dar me gusta a un video",
+      "descripcion": "Muestre que le gustó un video con el corazón."
+    },
+    {
+      "slug": "youtube-buscar-video",
+      "red": "YouTube",
+      "titulo": "Buscar y ver un video",
+      "descripcion": "Encuentre sus canciones o programas favoritos."
+    },
+    {
+      "slug": "youtube-suscribirse",
+      "red": "YouTube",
+      "titulo": "Suscribirse a un canal",
+      "descripcion": "Reciba avisos cuando un canal favorito publique algo nuevo."
+    }
+  ]
+}

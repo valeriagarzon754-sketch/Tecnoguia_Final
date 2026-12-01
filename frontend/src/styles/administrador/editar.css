@@ -1,0 +1,3 @@
+.edit-form { display: grid; max-width: 560px; gap: 16px; }
+.edit-form label { display: grid; gap: 6px; }
+.edit-form input { padding: 10px 12px; border: 1px solid #b7cbc7; border-radius: 8px; }

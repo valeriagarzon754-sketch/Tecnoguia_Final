@@ -1,0 +1,28 @@
+/* ==========================================================
+   TOKENS DE COLOR Y TIPOGRAFÍA — TecnoGuía
+   Mismos valores en login, inicio, aplicaciones, tutoriales y juegos.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --azul-900: #0b2456;
+  --azul: #1e4d8c;
+  --azul-claro: #e8f0fc;
+  --naranja: #f07a2a;
+  --naranja-oscuro: #d9661a;
+  --naranja-claro: #fff1e6;
+  --fondo: #f4f6fa;
+  --texto: #1f2a3d;
+  --texto-suave: #5b6b84;
+  --borde: #dfe5ed;
+  --blanco: #ffffff;
+  --verde: #16a34a;
+  --rojo: #dc2626;
+  --radio: 16px;
+  --sombra: 0 10px 30px rgba(11, 36, 86, 0.10);
+  --sombra-suave: 0 4px 14px rgba(11, 36, 86, 0.08);
+  --degradado: linear-gradient(135deg, #0b2456 0%, #1e4d8c 100%);
+  --degradado-naranja: linear-gradient(90deg, #f07a2a 0%, #ffa45c 100%);
+  --fuente: 'Poppins', system-ui, sans-serif;
+}
