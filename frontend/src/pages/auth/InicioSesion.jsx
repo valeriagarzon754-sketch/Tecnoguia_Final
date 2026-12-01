@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { iniciarSesion } from "../../api/auth.js"; // Ya no necesitas solicitarCodigo ni verificarCodigo
+import { iniciarSesion } from "../../api/auth.js";
 import PanelMarca from "../../components/auth/PanelMarca.jsx";
 import "../../styles/login.css";
 
@@ -21,9 +21,9 @@ function guardarSesion(datos) {
 export default function InicioSesion() {
   const navigate = useNavigate();
 
-  // Estados simplificados y enfocados en seguridad
   const [telefono, setTelefono] = useState("");
   const [password, setPassword] = useState("");
+  const [mostrarContrasena, setMostrarContrasena] = useState(false);
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
 
@@ -34,9 +34,9 @@ export default function InicioSesion() {
 
     try {
       const datos = await iniciarSesion({ telefono, contrasena: password });
-      
       guardarSesion(datos);
-      navigate(datos.redirect ?? "/inicio-usuario");
+      // replace: true evita que "regresar" vuelva al login con la sesión ya iniciada
+      navigate(datos.redirect ?? "/inicio-usuario", { replace: true });
     } catch (err) {
       setError(mensajeError(err, "Número de celular o contraseña incorrectos."));
     } finally {
@@ -50,51 +50,68 @@ export default function InicioSesion() {
 
       <section className="login-form-side">
         <div className="login-card">
-          <h2>Bienvenido</h2>
+          <span className="login-badge">Bienvenido de nuevo</span>
+          <h2>Iniciar sesión</h2>
           <p className="login-subtitle">
             Ingresa con tu número de celular y tu contraseña para continuar.
           </p>
 
           <form onSubmit={manejarInicioSesion}>
-            <label htmlFor="telefono">CELULAR</label>
-            <input
-              id="telefono"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="300 123 4567"
-              value={telefono}
-              onChange={(e) => setTelefono(e.target.value.replace(/\D/g, ""))}
-              required
-            />
+            <label htmlFor="telefono"> INGRESA TU NUMERO DE CEDULA</label>
+            <div className="login-input-wrap">
+              <input
+                id="telefono"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="10235*****"
+                value={telefono}
+                onChange={(e) => setTelefono(e.target.value.replace(/\D/g, ""))}
+                required
+                autoFocus
+              />
+            </div>
 
             <label htmlFor="password">CONTRASEÑA</label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="login-input-wrap">
+              <input
+                id="password"
+                type={mostrarContrasena ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="login-toggle"
+                onClick={() => setMostrarContrasena((v) => !v)}
+                aria-label={mostrarContrasena ? "Ocultar contraseña" : "Mostrar contraseña"}
+              >
+                {mostrarContrasena ? "🙈" : "👁️"}
+              </button>
+            </div>
 
-            {error && <p className="login-error">{error}</p>}
+            {/* key={error} vuelve a montar el mensaje y reproduce la animación */}
+            {error && <p key={error} className="login-error">{error}</p>}
 
             <button type="submit" className="login-btn-primary" disabled={cargando}>
+              {cargando && <span className="login-spinner" aria-hidden="true" />}
               {cargando ? "Ingresando..." : "Iniciar sesión"}
             </button>
           </form>
 
-          <div style={{ marginTop: "0.75rem", textAlign: "center" }}>
+          <div className="login-links">
             <Link to="/recuperar" className="login-forgot">
               ¿Olvidaste tu contraseña?
             </Link>
           </div>
 
-          <div className="login-card-alt" style={{ marginTop: "1rem", textAlign: "center" }}>
+          <div className="login-card-alt">
+            <span>¿No tienes cuenta?</span>
             <Link to="/crear-usuario" className="login-forgot">
-              ¿No tienes cuenta? Crea una aquí
+              Crea una aquí
             </Link>
           </div>
         </div>

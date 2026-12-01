@@ -1,10 +1,23 @@
 /* src/styles/inicio-usuario.css */
 
+/* ---------- Quitar márgenes del navegador solo en esta pantalla ---------- */
+body:has(.dashboard-container) {
+  margin: 0;
+  padding: 0;
+}
+
+#root:has(.dashboard-container) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* ---------- Fondo con luces suaves ---------- */
 .dashboard-container {
   font-family: var(--fuente);
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 100vh;
   color: var(--texto);
   background:
@@ -29,7 +42,7 @@
   width: 100%;
   background: linear-gradient(120deg, #0b2456, #1e4d8c, #0b2456);
   color: #fff;
-  padding: 18px 28px;
+  padding: 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,7 +51,6 @@
   box-shadow: 0 10px 30px rgba(11, 36, 86, 0.25);
 }
 
-/* Línea naranja estática */
 .dashboard-header::after {
   content: "";
   position: absolute;
@@ -49,7 +61,6 @@
   background: linear-gradient(90deg, #f07a2a, #ffd166, #f07a2a);
 }
 
-/* Destello decorativo estático */
 .dashboard-header::before {
   content: "";
   position: absolute;
@@ -138,15 +149,15 @@
 
 /* ---------- Barra lateral ---------- */
 .dashboard-sidebar {
-  width: 270px;
+  width: 290px;
   flex-shrink: 0;
   height: fit-content;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 18px;
-  border: 1px solid var(--borde);
-  border-top: 4px solid var(--naranja);
+  border: 4px solid var(--borde);
+  border-top: 8px solid var(--naranja);
   box-shadow: 0 10px 28px rgba(11, 36, 86, 0.09);
 }
 
@@ -185,7 +196,6 @@
   transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
-/* Brillo estático (sin animación) */
 .sidebar-item::after {
   content: "";
   position: absolute;
@@ -264,7 +274,6 @@
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Franja superior estática */
 .main-card::before {
   content: "";
   position: absolute;
@@ -275,7 +284,6 @@
   background: linear-gradient(90deg, var(--azul), var(--naranja), var(--azul));
 }
 
-/* Halo de luz estático */
 .main-card::after {
   content: "";
   position: absolute;
@@ -371,5 +379,138 @@
   }
   .dashboard-header::before {
     display: none;
+  }
+}
+
+/* ---------- EFECTOS PROFESIONALES (no cambian tamaños ni estructura) ---------- */
+
+@keyframes entrarArriba {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entrarTarjeta {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes brilloBoton {
+  0%   { left: -75%; }
+  100% { left: 125%; }
+}
+
+/* Entrada escalonada de la página */
+.dashboard-header {
+  animation: entrarArriba 0.6s ease backwards;
+}
+
+.dashboard-sidebar {
+  animation: entrarArriba 0.6s ease 0.1s backwards;
+}
+
+.dashboard-content {
+  animation: entrarArriba 0.6s ease 0.2s backwards;
+}
+
+.sidebar-item {
+  animation: entrarArriba 0.5s ease backwards;
+}
+
+.sidebar-item:nth-child(1) { animation-delay: 0.25s; }
+.sidebar-item:nth-child(2) { animation-delay: 0.31s; }
+.sidebar-item:nth-child(3) { animation-delay: 0.37s; }
+.sidebar-item:nth-child(4) { animation-delay: 0.43s; }
+.sidebar-item:nth-child(5) { animation-delay: 0.49s; }
+.sidebar-item:nth-child(6) { animation-delay: 0.55s; }
+
+.main-card {
+  animation: entrarTarjeta 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.main-card:nth-child(1) { animation-delay: 0.3s; }
+.main-card:nth-child(2) { animation-delay: 0.42s; }
+.main-card:nth-child(3) { animation-delay: 0.54s; }
+.main-card:nth-child(4) { animation-delay: 0.66s; }
+
+/* Botón "Cerrar sesión" */
+.btn-cerrar {
+  overflow: hidden;
+  transition: background 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.btn-cerrar::after,
+.card-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-cerrar:hover {
+  transform: translateY(-2px);
+}
+
+.btn-cerrar:hover::after {
+  animation: brilloBoton 0.7s ease;
+}
+
+.btn-cerrar:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Botón "Abrir" de las tarjetas */
+.card-btn {
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(240, 122, 42, 0.45);
+}
+
+.card-btn:hover::after {
+  animation: brilloBoton 0.7s ease;
+}
+
+.card-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Elementos de la barra lateral */
+.sidebar-item {
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.sidebar-item:hover {
+  transform: translateX(4px);
+}
+
+.sidebar-item:hover::after {
+  animation: brilloBoton 0.7s ease;
+}
+
+.sidebar-item:active {
+  transform: translateX(2px) scale(0.99);
+}
+
+/* Movimiento reducido para quien lo prefiera */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-header,
+  .dashboard-sidebar,
+  .dashboard-content,
+  .sidebar-item,
+  .main-card {
+    animation: none !important;
+  }
+
+  .btn-cerrar,
+  .card-btn,
+  .sidebar-item {
+    transition: none !important;
   }
 }

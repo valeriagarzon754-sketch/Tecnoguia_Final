@@ -1,157 +1,438 @@
+/* src/styles/CrearUsuario.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ---------- Fondo azul completo, sin franjas blancas (solo en esta pantalla) ---------- */
+html:has(.crear-cuenta-page),
+body:has(.crear-cuenta-page) {
+  margin: 0;
+  padding: 0;
+  background: #0b2456;
+}
+
+/* ---------- Contenedor general ---------- */
 .crear-cuenta-page {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
-  background: #f5f7fa;
   overflow-y: auto;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Poppins", sans-serif;
+  color: #0b2456;
+  background: #0b2456;
 }
 
-.crear-cuenta-page *,
-.crear-cuenta-page *::before,
-.crear-cuenta-page *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* ---------- Panel izquierdo ---------- */
 .crear-cuenta-page .panel-izq {
+  position: relative;
   flex: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, #1a4a8f, #0f2d62);
-  color: #fff;
   padding: 40px;
   text-align: center;
-}
-.crear-cuenta-page .panel-izq .logo {
-  width: 220px;
-  background: #fff;
-  padding: 6px;
-}
-.crear-cuenta-page .panel-izq h1 {
-  font-size: 42px;
-  margin: 24px 0 16px;
-}
-.crear-cuenta-page .panel-izq p {
-  font-size: 17px;
-  line-height: 1.6;
-  max-width: 420px;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e4d8c 0%, #0b2456 100%);
+  animation: entrarIzquierda 0.7s ease both;
 }
 
-.crear-cuenta-page .panel-der {
-  width: 480px;
-  min-height: 100vh;
+/* Luces flotantes de fondo, igual que el login */
+.crear-cuenta-page .panel-izq::before,
+.crear-cuenta-page .panel-izq::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  animation: flotar 9s ease-in-out infinite;
+}
+
+.crear-cuenta-page .panel-izq::before {
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  left: -90px;
+}
+
+.crear-cuenta-page .panel-izq::after {
+  width: 280px;
+  height: 280px;
+  bottom: -120px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+.crear-cuenta-page .panel-izq .logo {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  padding: 10px;
   background: #fff;
-  padding: 40px 48px;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.crear-cuenta-page .panel-izq .logo:hover {
+  transform: scale(1.04);
+}
+
+.crear-cuenta-page .panel-izq h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 24px 0 12px;
+}
+
+.crear-cuenta-page .panel-izq p {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 420px;
+  opacity: 0.9;
+}
+
+/* ---------- Panel derecho (formulario) ---------- */
+.crear-cuenta-page .panel-der {
+  position: relative;
+  flex: 0 0 500px;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-.crear-cuenta-page .panel-der h2 {
-  color: #1a4a8f;
-  font-size: 30px;
-  margin-bottom: 6px;
-}
-.crear-cuenta-page .subtitulo {
-  color: #555;
-  margin-bottom: 26px;
+  padding: 48px 52px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.2);
+  animation: entrarDerecha 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Franja superior animada del formulario */
+.crear-cuenta-page .panel-der::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #f07a2a, #ffd166, #f07a2a, #1e4d8c, #f07a2a);
+  background-size: 200% 100%;
+  animation: brillarBorde 4s linear infinite;
+}
+
+.crear-cuenta-page .panel-der h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  background: linear-gradient(90deg, #0b2456, #1e4d8c 60%, #f07a2a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.crear-cuenta-page .subtitulo {
+  font-size: 0.92rem;
+  color: #6b7a90;
+  margin: 0 0 24px;
+}
+
+/* ---------- Campos ---------- */
+.crear-cuenta-page .campo-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  opacity: 0;
+  animation: subirCampo 0.5s ease forwards;
+}
+
+.crear-cuenta-page .campo-grupo:nth-child(1) { animation-delay: 0.15s; }
+.crear-cuenta-page .campo-grupo:nth-child(2) { animation-delay: 0.25s; }
+.crear-cuenta-page .campo-grupo:nth-child(3) { animation-delay: 0.35s; }
+.crear-cuenta-page .campo-grupo:nth-child(4) { animation-delay: 0.45s; }
+
 .crear-cuenta-page label {
-  display: block;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #333;
-  margin: 14px 0 6px;
-  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #0b2456;
+  margin: 0 0 6px;
 }
 
 .crear-cuenta-page input {
   width: 100%;
-  padding: 12px 14px;
-  border: 2px solid #dde3ea;
-  border-radius: 8px;
-  font-size: 15px;
+  height: 46px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #0b2456;
+  background: #e8f0fc;
+  border: 1px solid #d5e0f2;
+  border-radius: 10px;
   outline: none;
-}
-.crear-cuenta-page input:focus {
-  border-color: #1a4a8f;
-}
-.crear-cuenta-page input.error {
-  border-color: #d93025;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
 }
 
-.crear-cuenta-page .campo {
+.crear-cuenta-page input::placeholder {
+  color: #9aa8bf;
+}
+
+.crear-cuenta-page input:hover {
+  border-color: #9fbbe6;
+}
+
+.crear-cuenta-page input:focus {
+  transform: translateY(-1px);
+  border-color: #1e4d8c;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(30, 77, 140, 0.15);
+}
+
+.crear-cuenta-page input.input-error {
+  border-color: #d93025;
+  background: #fff5f4;
+}
+
+.crear-cuenta-page input.input-error:focus {
+  box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.15);
+}
+
+/* Campo con botón del ojo */
+.crear-cuenta-page .input-con-icono {
   position: relative;
 }
-.crear-cuenta-page .campo input {
-  padding-right: 44px;
+
+.crear-cuenta-page .input-con-icono input {
+  padding-right: 46px;
 }
-.crear-cuenta-page .ojo {
+
+.crear-cuenta-page .btn-ojo {
   position: absolute;
-  right: 12px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  cursor: pointer;
-  color: #1a4a8f;
-  user-select: none;
-}
-
-.crear-cuenta-page .msg-error {
-  color: #d93025;
-  font-size: 13px;
-  margin-top: 4px;
-}
-.crear-cuenta-page .alerta-ok {
-  background: #e6f4ea;
-  color: #1e7b34;
-  padding: 10px;
-  border-radius: 8px;
-  margin-bottom: 12px;
-}
-
-.crear-cuenta-page .btn {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   font-size: 16px;
-  font-weight: 600;
+  line-height: 1;
+  background: none;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  text-align: center;
-  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
 }
+
+.crear-cuenta-page .btn-ojo:hover {
+  background: #e8f0fc;
+  transform: translateY(-50%) scale(1.12);
+}
+
+/* Mensajes de error por campo */
+.crear-cuenta-page .msg-error {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #d93025;
+  animation: sacudir 0.45s ease;
+}
+
+/* Alertas generales */
+.crear-cuenta-page .alerta-ok,
+.crear-cuenta-page .alerta-error {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  border-left: 3px solid;
+  animation: subirCampo 0.4s ease both;
+}
+
+.crear-cuenta-page .alerta-ok {
+  color: #1e7a3a;
+  background: #eaf7ee;
+  border-left-color: #2e7d32;
+}
+
+.crear-cuenta-page .alerta-error {
+  color: #c0392b;
+  background: #fdf0ee;
+  border-left-color: #c0392b;
+}
+
+/* ---------- Botón principal ---------- */
+.crear-cuenta-page .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-position 0.5s ease, box-shadow 0.25s ease;
+}
+
 .crear-cuenta-page .btn-principal {
-  background: #1a4a8f;
+  position: relative;
+  overflow: hidden;
   color: #fff;
   border: none;
-}
-.crear-cuenta-page .btn-principal:hover {
-  background: #163c75;
-}
-.crear-cuenta-page .btn-principal:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.crear-cuenta-page .btn-secundario {
-  background: #fff;
-  color: #e87722;
-  border: 2px solid #e87722;
-}
-.crear-cuenta-page .btn-secundario:hover {
-  background: #fff4eb;
+  background: linear-gradient(90deg, #1e4d8c, #2a64b8, #1e4d8c);
+  background-size: 200% 100%;
+  box-shadow: 0 6px 14px rgba(30, 77, 140, 0.25);
+  animation: subirCampo 0.5s ease 0.55s both;
 }
 
+/* Brillo que cruza el botón */
+.crear-cuenta-page .btn-principal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.crear-cuenta-page .btn-principal:hover:not(:disabled) {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(30, 77, 140, 0.4);
+}
+
+.crear-cuenta-page .btn-principal:hover:not(:disabled)::after {
+  animation: brillo 0.7s ease;
+}
+
+.crear-cuenta-page .btn-principal:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.crear-cuenta-page .btn-principal:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- Enlace "Volver al inicio de sesión" ---------- */
+.crear-cuenta-page .login-link-container {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e4ecf8;
+  text-align: center;
+}
+
+.crear-cuenta-page .btn-link {
+  position: relative;
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0b2456;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.crear-cuenta-page .btn-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1e4d8c, #f07a2a);
+  transition: width 0.3s ease;
+}
+
+.crear-cuenta-page .btn-link:hover {
+  color: #f07a2a;
+}
+
+.crear-cuenta-page .btn-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes entrarIzquierda {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes entrarDerecha {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes subirCampo {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes brillarBorde {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(30px, 20px); }
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+@keyframes brillo {
+  from { left: -75%; }
+  to   { left: 125%; }
+}
+
+/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .crear-cuenta-page {
     flex-direction: column;
   }
+
+  .crear-cuenta-page .panel-izq {
+    min-height: auto;
+    padding: 36px 24px;
+  }
+
+  .crear-cuenta-page .panel-izq h1 {
+    font-size: 2rem;
+  }
+
   .crear-cuenta-page .panel-der {
-    width: 100%;
+    flex: 1;
+    min-height: auto;
+    padding: 36px 24px;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .crear-cuenta-page .campo-grupo {
+    opacity: 1;
   }
 }

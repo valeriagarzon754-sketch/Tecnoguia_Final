@@ -26,6 +26,13 @@ const MODULOS_LATERALES = [
 export default function InicioUsuario() {
   const navigate = useNavigate();
 
+  // Guardia: si no hay sesión, no se muestra el dashboard
+  useEffect(() => {
+    if (!localStorage.getItem("token")) {
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
+
   useEffect(() => {
     const inject = document.createElement("script");
     inject.src = BOTPRESS_INJECT_URL;
@@ -54,7 +61,8 @@ export default function InicioUsuario() {
 
   function cerrarSesion() {
     localStorage.removeItem("token");
-    navigate("/");
+    localStorage.removeItem("usuario");
+    navigate("/", { replace: true });
   }
 
   return (

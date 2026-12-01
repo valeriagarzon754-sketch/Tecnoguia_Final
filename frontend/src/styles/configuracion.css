@@ -1,120 +1,211 @@
 /* src/styles/configuracion.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
-/* ---------- Página: ocupa toda la pantalla ---------- */
+/* ---------- Página ---------- */
 .config-pagina {
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: #F5F7FA;
-  font-family: 'Poppins', sans-serif;
-  color: #172B4D;
+  font-family: "Poppins", sans-serif;
+  color: #172b4d;
+  background: #f5f7fa;
+  transition: background 0.4s ease, color 0.4s ease;
 }
 
-/* ---------- Encabezado compacto ---------- */
+/* ---------- Encabezado animado ---------- */
 .config-encabezado {
   position: relative;
-  flex: 0 0 auto;
-  text-align: center;
-  padding: clamp(14px, 2.6vh, 26px) 24px clamp(16px, 2.8vh, 28px);
-  color: #fff;
-  background: linear-gradient(135deg, #0B2D5C, #15438C);
-  border-bottom: 5px solid #F27423;
   overflow: hidden;
-}
-.config-encabezado::before {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  right: -90px;
-  top: -120px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 50%;
-}
-.config-encabezado h1 {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: clamp(22px, 3.4vh, 32px);
-  font-weight: 800;
-  position: relative;
-  z-index: 1;
-}
-.config-encabezado p {
-  margin-top: 4px;
-  font-size: clamp(14px, 2vh, 16px);
-  color: rgba(255, 255, 255, 0.88);
-  position: relative;
-  z-index: 1;
+  text-align: center;
+  padding: 28px 24px 32px;
+  color: #fff;
+  background: linear-gradient(120deg, #0b2d5c, #15438c, #0b2d5c);
+  background-size: 200% 200%;
+  animation: fondoVivo 10s ease infinite;
+  border-bottom: 5px solid #f27423;
 }
 
-/* ---------- Contenido: ocupa el resto de la pantalla ---------- */
+.config-encabezado::before,
+.config-encabezado::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  animation: flotar 9s ease-in-out infinite;
+}
+
+.config-encabezado::before {
+  width: 220px;
+  height: 220px;
+  top: -110px;
+  right: -60px;
+}
+
+.config-encabezado::after {
+  width: 160px;
+  height: 160px;
+  bottom: -80px;
+  left: 8%;
+  animation-delay: -4s;
+}
+
+.config-encabezado-icono {
+  position: relative;
+  z-index: 1;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  animation: girarSuave 8s linear infinite;
+}
+
+.config-encabezado h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(22px, 3.4vw, 32px);
+  font-weight: 800;
+  margin: 0;
+}
+
+.config-encabezado p {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Contenido ---------- */
 .config-contenido {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
   width: 100%;
-  max-width: 820px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: clamp(12px, 2.4vh, 24px) 22px clamp(12px, 2.4vh, 24px);
+  padding: 24px 20px 40px;
+  flex: 1;
 }
 
 .config-cabecera {
-  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: clamp(10px, 2vh, 18px);
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
-.config-titulo {
-  font-size: clamp(20px, 3vh, 26px);
-  font-weight: 800;
-  color: #0B2D5C;
-}
-.config-subtitulo {
-  font-size: clamp(14px, 2vh, 16px);
-  color: #65748B;
-  margin-top: 2px;
+
+.config-btn-volver,
+.config-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .config-btn-volver {
-  flex-shrink: 0;
-  padding: 10px 20px;
-  background: #F27423;
   color: #fff;
-  border: 2px solid #F27423;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s;
-}
-.config-btn-volver:hover {
-  background: #D95F12;
-  border-color: #D95F12;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(242, 116, 35, 0.3);
+  border: none;
+  background: linear-gradient(90deg, #f27423, #ff9a4d);
+  box-shadow: 0 6px 14px rgba(242, 116, 35, 0.3);
 }
 
-/* ---------- Tarjeta: las filas se reparten el alto disponible ---------- */
-.config-card {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+.config-btn-volver:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(242, 116, 35, 0.45);
+}
+
+.config-btn-reset {
+  color: #15438c;
   background: #fff;
-  border: 1px solid #DFE5ED;
+  border: 2px solid #d5e0f2;
+}
+
+.config-btn-reset:hover {
+  transform: translateY(-2px) rotate(-4deg);
+  border-color: #15438c;
+}
+
+.config-btn-volver:active,
+.config-btn-reset:active {
+  transform: scale(0.97);
+}
+
+.config-titulo {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0b2d5c;
+}
+
+.config-subtitulo {
+  margin: 2px 0 20px;
+  color: #65748b;
+  font-size: 0.95rem;
+}
+
+/* ---------- Vista previa ---------- */
+.config-vista {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #15438c, #0b2d5c);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(11, 45, 92, 0.25);
+  animation: subirFila 0.5s ease both;
+}
+
+.config-vista::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: barrido 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.config-vista-etiqueta {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.config-vista-texto {
+  margin: 10px 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: font-size 0.3s ease;
+}
+
+/* ---------- Tarjeta ---------- */
+.config-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dfe5ed;
   border-radius: 18px;
   box-shadow: 0 8px 25px rgba(11, 45, 92, 0.1);
-  overflow: hidden;
-  position: relative;
+  animation: subirFila 0.5s ease 0.1s both;
 }
+
 .config-card::before {
   content: "";
   position: absolute;
@@ -122,133 +213,355 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #15438C, #F27423);
-  z-index: 1;
+  background: linear-gradient(90deg, #15438c, #f27423, #15438c);
+  background-size: 200% 100%;
+  animation: brillarBorde 4s linear infinite;
 }
 
 .config-fila {
-  flex: 1 1 0;
-  min-height: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  padding: 12px clamp(18px, 2.5vw, 26px);
-  border-bottom: 1px solid #EEF2F7;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eef2f7;
+  transition: background 0.2s ease;
+  animation: subirFila 0.5s ease both;
 }
-.config-fila:last-child { border-bottom: none; }
 
-.config-fila strong {
+.config-fila:nth-child(2) { animation-delay: 0.15s; }
+.config-fila:nth-child(3) { animation-delay: 0.22s; }
+.config-fila:nth-child(4) { animation-delay: 0.29s; }
+.config-fila:nth-child(5) { animation-delay: 0.36s; }
+
+.config-fila:last-child {
+  border-bottom: none;
+}
+
+.config-fila:hover {
+  background: #f8fafd;
+}
+
+.config-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.config-icono {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf1fb;
+  color: #15438c;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.config-fila:hover .config-icono {
+  transform: rotate(-8deg) scale(1.08);
+  background: #15438c;
+  color: #fff;
+}
+
+.config-info strong {
   display: block;
-  font-size: clamp(16px, 2.4vh, 18px);
-  color: #0B2D5C;
+  font-size: 1.02rem;
   font-weight: 700;
-}
-.config-fila p {
-  margin-top: 2px;
-  font-size: clamp(13px, 1.9vh, 15px);
-  line-height: 1.4;
-  color: #65748B;
+  color: #0b2d5c;
 }
 
-/* ---------- Tamaño de texto ---------- */
+.config-info p {
+  margin: 2px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  color: #65748b;
+}
+
+.config-probar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f27423;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.config-probar:hover {
+  color: #d95f12;
+  transform: translateX(3px);
+}
+
+/* ---------- Control de tamaño ---------- */
 .config-tamano {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
-.config-tamano button {
-  width: 46px;
-  height: 46px;
+
+.config-tamano > button {
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
-  background: #EAF1FB;
-  color: #0B2D5C;
-  border: 2px solid #15438C;
+  padding: 0;
+  background: #eaf1fb;
+  color: #0b2d5c;
+  border: 2px solid #15438c;
   border-radius: 12px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
 }
-.config-tamano button:hover {
-  background: #15438C;
+
+.config-tamano > button:hover:not(:disabled) {
+  background: #15438c;
   color: #fff;
+  transform: scale(1.08);
 }
-.config-tamano button:focus-visible {
-  outline: 3px solid #F27423;
-  outline-offset: 2px;
+
+.config-tamano > button:active:not(:disabled) {
+  transform: scale(0.94);
 }
-.config-tamano span {
-  min-width: 70px;
-  text-align: center;
-  font-size: 18px;
+
+.config-tamano > button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.config-tamano-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 84px;
+}
+
+.config-tamano-centro span {
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #0B2D5C;
+  color: #0b2d5c;
+}
+
+.config-barra {
+  width: 84px;
+  height: 6px;
+  background: #e1e8f2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.config-barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #15438c, #f27423);
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ---------- Interruptores ---------- */
 .config-switch {
   position: relative;
   flex-shrink: 0;
-  width: 66px;
-  height: 36px;
-  background: #CBD5E6;
+  width: 64px;
+  height: 34px;
+  padding: 0;
   border: none;
   border-radius: 999px;
+  background: #cbd5e6;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
-  transition: background 0.25s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-.config-switch--on { background: #F27423; }
+
+.config-switch:hover {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 0 4px rgba(21, 67, 140, 0.1);
+}
+
+.config-switch--on {
+  background: linear-gradient(90deg, #f27423, #ff9a4d);
+  box-shadow: 0 0 0 4px rgba(242, 116, 35, 0.18);
+}
+
 .config-switch-bola {
   position: absolute;
-  top: 4px;
-  left: 4px;
+  top: 3px;
+  left: 3px;
   width: 28px;
   height: 28px;
-  background: #fff;
   border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.6, 1);
 }
-.config-switch--on .config-switch-bola { transform: translateX(30px); }
+
+.config-switch--on .config-switch-bola {
+  transform: translateX(30px);
+}
+
+.config-switch:active .config-switch-bola {
+  width: 34px;
+}
+
+.config-switch--on:active .config-switch-bola {
+  transform: translateX(24px);
+}
+
 .config-switch:focus-visible {
-  outline: 3px solid #15438C;
+  outline: 3px solid #15438c;
   outline-offset: 3px;
 }
 
-/* ---------- Modo oscuro (clase en body) ---------- */
-body.modo-oscuro { background: #111722; }
-body.modo-oscuro .config-pagina { background: #111722; color: #F1F1F1; }
-body.modo-oscuro .config-card { background: #1C2431; border-color: #303A4B; }
-body.modo-oscuro .config-fila { border-bottom-color: #303A4B; }
-body.modo-oscuro .config-fila strong,
-body.modo-oscuro .config-titulo,
-body.modo-oscuro .config-tamano span { color: #F1F1F1; }
-body.modo-oscuro .config-fila p,
-body.modo-oscuro .config-subtitulo { color: #A9B2C0; }
-body.modo-oscuro .config-tamano button { background: #1C2431; color: #F1F1F1; }
-
-/* ---------- Celular: si la pantalla es muy chica, la página puede crecer ---------- */
-@media (max-width: 600px) {
-  .config-pagina {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-  .config-contenido { flex: none; }
-  .config-card { flex: none; }
-  .config-fila {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 14px 18px;
-  }
-  .config-tamano { align-self: flex-end; }
-  .config-cabecera { flex-direction: column; align-items: flex-start; }
+/* ---------- Toast "Cambios guardados" ---------- */
+.config-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1e7a3a;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(30, 122, 58, 0.35);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+.config-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Modo oscuro ---------- */
+body:has(.config-pagina--oscuro) {
+  background: #0f1521;
+}
+
+.config-pagina--oscuro {
+  background: #0f1521;
+  color: #f1f1f1;
+}
+
+.config-pagina--oscuro .config-card,
+.config-pagina--oscuro .config-btn-reset {
+  background: #1c2431;
+  border-color: #303a4b;
+}
+
+.config-pagina--oscuro .config-fila {
+  border-bottom-color: #303a4b;
+}
+
+.config-pagina--oscuro .config-fila:hover {
+  background: #232d3d;
+}
+
+.config-pagina--oscuro .config-icono,
+.config-pagina--oscuro .config-tamano > button {
+  background: #243047;
+  color: #cfe0ff;
+}
+
+.config-pagina--oscuro .config-info strong,
+.config-pagina--oscuro .config-titulo,
+.config-pagina--oscuro .config-tamano-centro span {
+  color: #f1f1f1;
+}
+
+.config-pagina--oscuro .config-info p,
+.config-pagina--oscuro .config-subtitulo {
+  color: #a9b2c0;
+}
+
+.config-pagina--oscuro .config-barra {
+  background: #303a4b;
+}
+
+.config-pagina--oscuro .config-btn-reset {
+  color: #cfe0ff;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .config-contenido {
+    padding: 18px 14px 110px;
+  }
+
+  .config-fila {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .config-tamano {
+    justify-content: space-between;
+  }
+
+  .config-switch {
+    align-self: flex-end;
+  }
+
+  .config-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: center;
+  }
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes fondoVivo {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(24px, 18px); }
+}
+
+@keyframes girarSuave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes subirFila {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes brillarBorde {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes barrido {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .config-switch,
-  .config-switch-bola,
-  .config-btn-volver { transition: none; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,15 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Volume2, VolumeX, Lightbulb, Award, Smartphone } from "lucide-react";
 import { apiFetch } from "../../api/cliente.js";
+import { useVoz } from "../../hooks/voz.js";
 import "../../styles/QuizRedes.css";
 
 const QUIZ_SLUG = "quiz_redes_sociales";
 const CLAVE_MEJOR_PUNTAJE = "tecnoguia_mejor_puntaje_redes";
+const REDES_ORDEN = ["Instagram", "Facebook", "TikTok", "WhatsApp", "YouTube"];
 
 const PREGUNTAS = [
   // INSTAGRAM
   {
+    red: "Instagram",
+    escena: { app: "Instagram", remitente: "Inicio", mensaje: "Fotos, videos cortos e historias de familiares" },
     texto: "¿Para qué sirve principalmente Instagram?",
+    pista: "Piense en lo que comparte su familia o nietos cuando suben momentos del día a día.",
     opciones: [
       "Para compartir fotos, videos e historias",
       "Para hacer únicamente llamadas telefónicas",
@@ -20,7 +26,10 @@ const PREGUNTAS = [
     explicacion: "Instagram es una red social que permite compartir fotos, videos, historias y otros contenidos.",
   },
   {
+    red: "Instagram",
+    escena: { app: "Instagram · Historias", remitente: "Círculo superior", mensaje: "Foto del día visible por un tiempo limitado" },
     texto: "¿Qué es una historia de Instagram?",
+    pista: "Es un contenido rápido del momento que no queda fijo para siempre en el muro.",
     opciones: [
       "Un mensaje privado permanente",
       "Una publicación que normalmente desaparece después de 24 horas",
@@ -31,7 +40,10 @@ const PREGUNTAS = [
     explicacion: "Las historias permiten compartir fotos o videos que normalmente permanecen visibles durante 24 horas.",
   },
   {
+    red: "Instagram",
+    escena: { app: "Mensaje Directo", remitente: "Cuenta no seguida", mensaje: "¡Hola! ¿Me pasas tu número, dirección o clave para enviarte algo?" },
     texto: "¿Qué debes hacer si una cuenta desconocida te pide información personal por Instagram?",
+    pista: "Sus datos privados y claves nunca se entregan a desconocidos por chat.",
     opciones: [
       "Enviar toda la información",
       "Compartir tu contraseña",
@@ -42,7 +54,10 @@ const PREGUNTAS = [
     explicacion: "Es importante proteger los datos personales y no compartir información privada con personas desconocidas.",
   },
   {
+    red: "Instagram",
+    escena: { app: "Perfil Sospechoso", remitente: "Cuenta dudosa", mensaje: "Envía enlaces raros o insiste en pedir datos" },
     texto: "¿Qué puedes hacer si encuentras una cuenta sospechosa en Instagram?",
+    pista: "Instagram tiene herramientas para cortar el contacto y avisar sobre cuentas problemáticas.",
     opciones: [
       "Dar tus datos personales",
       "Reportarla y bloquearla si es necesario",
@@ -54,6 +69,8 @@ const PREGUNTAS = [
   },
   // FACEBOOK
   {
+    red: "Facebook",
+    escena: { app: "Facebook", remitente: "Muro de inicio", mensaje: "Espacio para conectar con familia, amigos y grupos" },
     texto: "¿Para qué sirve Facebook?",
     opciones: [
       "Para comunicarse y compartir publicaciones",
@@ -65,7 +82,10 @@ const PREGUNTAS = [
     explicacion: "Facebook permite comunicarse con otras personas, compartir publicaciones, fotos, videos y otros contenidos.",
   },
   {
+    red: "Facebook",
+    escena: { app: "Notificación Facebook", remitente: "Solicitud nueva", mensaje: "Quiere agregarte a su lista de contactos en la red social" },
     texto: "¿Qué significa enviar una solicitud de amistad en Facebook?",
+    pista: "Es pedir permiso para conectarse y ver o compartir dentro de la red social.",
     opciones: [
       "Enviar una contraseña",
       "Solicitar conectar con otra persona en la red social",
@@ -76,7 +96,10 @@ const PREGUNTAS = [
     explicacion: "Una solicitud de amistad permite pedirle a otra persona que se conecte contigo en Facebook.",
   },
   {
+    red: "Facebook",
+    escena: { app: "Nueva publicación", remitente: "Privacidad del post", mensaje: "Público · Amigos · Solo yo" },
     texto: "¿Qué debes revisar antes de compartir una publicación en Facebook?",
+    pista: "Antes de publicar, conviene elegir el público que podrá leer o ver lo que subes.",
     opciones: [
       "Quién podrá verla",
       "El color del teléfono",
@@ -87,7 +110,10 @@ const PREGUNTAS = [
     explicacion: "Antes de publicar es recomendable revisar la configuración de privacidad y quién podrá ver el contenido.",
   },
   {
+    red: "Facebook",
+    escena: { app: "Messenger / Post", remitente: "Premio inesperado", mensaje: "¡Ganaste un premio! Paga aquí un envío o escribe tu clave." },
     texto: "Si una persona desconocida en Facebook te ofrece un premio y te pide dinero para recibirlo, ¿qué debes hacer?",
+    pista: "Ningún regalo real exige pagar dinero ni entregar claves por un mensaje.",
     opciones: [
       "Enviar el dinero",
       "Compartir tus datos bancarios",
@@ -99,7 +125,10 @@ const PREGUNTAS = [
   },
   // TIKTOK
   {
+    red: "TikTok",
+    escena: { app: "TikTok", remitente: "Para ti", mensaje: "Reproducción continua deslizando hacia arriba" },
     texto: "¿Qué tipo de contenido es especialmente conocido en TikTok?",
+    pista: "Son clips rápidos y dinámicos que duran poco tiempo.",
     opciones: [
       "Videos cortos",
       "Documentos de texto únicamente",
@@ -110,7 +139,10 @@ const PREGUNTAS = [
     explicacion: "TikTok es conocido principalmente por sus videos cortos, aunque también ofrece otros tipos de contenido.",
   },
   {
+    red: "TikTok",
+    escena: { app: "Video en TikTok", remitente: "Botones a la derecha", mensaje: "❤️ · 💬 · ↗️" },
     texto: "¿Qué puedes hacer cuando encuentras un video que te gusta en TikTok?",
+    pista: "Busque el botón que expresa agrado o cariño hacia el video.",
     opciones: [
       "Dar Me gusta",
       "Compartir tu contraseña",
@@ -121,7 +153,10 @@ const PREGUNTAS = [
     explicacion: "Puedes utilizar el botón de Me gusta para indicar que un video te ha gustado.",
   },
   {
+    red: "TikTok",
+    escena: { app: "Bandeja TikTok", remitente: "Usuario desconocido", mensaje: "Te envía un mensaje raro pidiendo datos o favores" },
     texto: "¿Qué debes hacer si un desconocido te envía un mensaje sospechoso por TikTok?",
+    pista: "Lo más seguro es no dar información y usar las opciones de seguridad de la app.",
     opciones: [
       "Compartir información personal",
       "Ignorarlo, bloquearlo o reportarlo si es necesario",
@@ -132,7 +167,10 @@ const PREGUNTAS = [
     explicacion: "Ante mensajes sospechosos, evita compartir información personal y utiliza las opciones de bloqueo o reporte.",
   },
   {
+    red: "TikTok",
+    escena: { app: "Ajustes TikTok", remitente: "Cuenta y privacidad", mensaje: "Decide quién ve tus videos y quién puede enviarte mensajes" },
     texto: "¿Por qué es importante revisar la privacidad de una cuenta de TikTok?",
+    pista: "Sirve para cuidar tu espacio digital y elegir con quién interactúas.",
     opciones: [
       "Para controlar quién puede interactuar contigo y ver determinado contenido",
       "Para aumentar el tamaño del celular",
@@ -144,7 +182,10 @@ const PREGUNTAS = [
   },
   // WHATSAPP
   {
+    red: "WhatsApp",
+    escena: { app: "WhatsApp", remitente: "Chat familiar", mensaje: "Textos, notas de voz, fotos, llamadas y videollamadas" },
     texto: "¿Para qué sirve WhatsApp?",
+    pista: "Es la aplicación que se usa a diario para hablar y mandar mensajes con familia y amigos.",
     opciones: [
       "Para enviar mensajes y realizar llamadas",
       "Para reparar el celular",
@@ -155,7 +196,10 @@ const PREGUNTAS = [
     explicacion: "WhatsApp permite enviar mensajes y realizar llamadas de voz y video, además de compartir contenido.",
   },
   {
+    red: "WhatsApp",
+    escena: { app: "Lista de chats", remitente: "Nuevo mensaje", mensaje: "Elija a quién quiere escribir o llamar" },
     texto: "¿Qué necesitas normalmente para iniciar una conversación con un contacto en WhatsApp?",
+    pista: "Es el primer paso sencillo antes de escribir o mandar una nota de voz.",
     opciones: [
       "Seleccionar el contacto y abrir el chat",
       "Compartir tu contraseña",
@@ -166,7 +210,10 @@ const PREGUNTAS = [
     explicacion: "Puedes seleccionar un contacto de tu lista y abrir el chat para comenzar a escribirle.",
   },
   {
+    red: "WhatsApp",
+    escena: { app: "WhatsApp · Número nuevo", remitente: "+57 310 *** **44", mensaje: "Mira este enlace urgente y entra ya..." },
     texto: "¿Qué debes hacer si recibes un mensaje de WhatsApp de un número desconocido con un enlace sospechoso?",
+    pista: "No toque enlaces de desconocidos sin confirmar primero por un medio confiable.",
     opciones: [
       "Abrirlo inmediatamente",
       "Compartirlo con todos tus contactos",
@@ -177,7 +224,10 @@ const PREGUNTAS = [
     explicacion: "Los enlaces inesperados pueden ser riesgosos. Es mejor no abrirlos y verificar la información mediante un canal confiable.",
   },
   {
+    red: "WhatsApp",
+    escena: { app: "Chat no deseado", remitente: "Número molesto", mensaje: "Insiste en escribir sin que usted lo haya pedido" },
     texto: "¿Qué puedes hacer si alguien te molesta constantemente por WhatsApp?",
+    pista: "Puede impedir que esa persona siga escribiéndole y reportar el abuso.",
     opciones: [
       "Compartir tu contraseña",
       "Bloquear el contacto y reportarlo si es necesario",
@@ -189,7 +239,10 @@ const PREGUNTAS = [
   },
   // YOUTUBE
   {
+    red: "YouTube",
+    escena: { app: "YouTube", remitente: "Reproductor", mensaje: "Música, recetas, noticias y tutoriales en video" },
     texto: "¿Para qué sirve principalmente YouTube?",
+    pista: "Piense en cuando busca una canción, una receta o un video explicativo.",
     opciones: [
       "Para ver y compartir videos",
       "Para enviar dinero",
@@ -200,7 +253,10 @@ const PREGUNTAS = [
     explicacion: "YouTube es una plataforma donde las personas pueden ver, compartir y publicar videos.",
   },
   {
+    red: "YouTube",
+    escena: { app: "YouTube · Arriba", remitente: "Icono de lupa 🔍", mensaje: "Escriba el tema o canción que desea encontrar" },
     texto: "¿Cómo puedes encontrar un video específico en YouTube?",
+    pista: "El icono de la lupa sirve justamente para buscar.",
     opciones: [
       "Utilizando la barra de búsqueda",
       "Compartiendo tu contraseña",
@@ -211,7 +267,10 @@ const PREGUNTAS = [
     explicacion: "La barra de búsqueda permite escribir palabras relacionadas con el video que deseas encontrar.",
   },
   {
+    red: "YouTube",
+    escena: { app: "Canal de YouTube", remitente: "Botón Suscribirse", mensaje: "Siga sus canales favoritos y entérese de nuevos videos" },
     texto: "¿Qué significa suscribirse a un canal de YouTube?",
+    pista: "Es seguir un canal que le gusta para tenerlo a la mano.",
     opciones: [
       "Seguir un canal para encontrar más fácilmente su contenido",
       "Comprar obligatoriamente un celular",
@@ -222,7 +281,10 @@ const PREGUNTAS = [
     explicacion: "Al suscribirte a un canal puedes seguir su contenido y recibir información sobre nuevas publicaciones según la configuración de tu cuenta.",
   },
   {
+    red: "YouTube",
+    escena: { app: "Comentario / Anuncio", remitente: "Oferta dudosa", mensaje: "¡Reclame un bono aquí dejando sus datos o dinero!" },
     texto: "Si un video de YouTube ofrece un premio y te pide datos personales o dinero, ¿qué debes hacer?",
+    pista: "Las ofertas que piden dinero o datos personales por un premio merecen desconfianza.",
     opciones: [
       "Enviar inmediatamente el dinero",
       "Compartir tus datos",
@@ -234,7 +296,6 @@ const PREGUNTAS = [
   },
 ];
 
-// Mezcla (Fisher-Yates) para que cada intento tenga preguntas y opciones en orden distinto
 function mezclar(lista) {
   const copia = [...lista];
   for (let i = copia.length - 1; i > 0; i--) {
@@ -244,11 +305,30 @@ function mezclar(lista) {
   return copia;
 }
 
-function generarIntento() {
-  const orden = mezclar(PREGUNTAS.map((_, i) => i));
-  // ordenOpciones[q] = posiciones mostradas de las opciones originales de la pregunta q
+function generarIntento(cantidad) {
+  const indicesMezclados = mezclar(PREGUNTAS.map((_, i) => i)).slice(0, cantidad);
   const ordenOpciones = PREGUNTAS.map((p) => mezclar(p.opciones.map((_, i) => i)));
-  return { orden, ordenOpciones };
+  return { orden: indicesMezclados, ordenOpciones };
+}
+
+function obtenerInsignia(puntaje, total) {
+  const porcentaje = Math.round((puntaje / total) * 100);
+  if (porcentaje >= 85) {
+    return {
+      titulo: "🛡️ Guardián Digital Experto",
+      detalle: "Reconoce funciones y protege su información con seguridad.",
+    };
+  }
+  if (porcentaje >= 55) {
+    return {
+      titulo: "🌟 Navegante en Ascenso",
+      detalle: "Ya domina lo esencial y está cada vez más seguro al usar sus redes.",
+    };
+  }
+  return {
+    titulo: "🌱 Aprendiz Valiente",
+    detalle: "Cada intento suma experiencia. Repase los tutoriales y vuelva a intentarlo.",
+  };
 }
 
 function mensajePorPuntaje(puntaje, total) {
@@ -264,12 +344,19 @@ function mensajePorPuntaje(puntaje, total) {
 
 export default function Quiz({ modoOscuro = false }) {
   const navigate = useNavigate();
-  const total = PREGUNTAS.length;
+  const { hablar, callar, hablando, soportado: vozSoportada } = useVoz();
 
-  const [intento, setIntento] = useState(generarIntento);
-  const [indice, setIndice] = useState(0); // posición dentro del orden del intento
-  // respuestas[pos] = índice MOSTRADO de la opción elegida (o null)
-  const [respuestas, setRespuestas] = useState(Array(total).fill(null));
+  const [cantidadPreguntas, setCantidadPreguntas] = useState(20);
+  const total = cantidadPreguntas;
+
+  const [intento, setIntento] = useState(() => generarIntento(20));
+  const [indice, setIndice] = useState(0);
+  const [respuestas, setRespuestas] = useState(() => Array(20).fill(null));
+  const [pistaVisible, setPistaVisible] = useState(false);
+  const [comodinesRestantes, setComodinesRestantes] = useState(2);
+  const [ocultasPorPregunta, setOcultasPorPregunta] = useState(() =>
+    Array.from({ length: 20 }, () => new Set())
+  );
   const [racha, setRacha] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [finalizado, setFinalizado] = useState(false);
@@ -282,26 +369,80 @@ export default function Quiz({ modoOscuro = false }) {
     setMejorPuntaje(parseInt(localStorage.getItem(CLAVE_MEJOR_PUNTAJE) || "0", 10));
   }, []);
 
+  useEffect(() => {
+    setPistaVisible(false);
+    callar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indice, finalizado, pausado]);
+
+  function reiniciarConCantidad(nuevaCantidad) {
+    callar();
+    setCantidadPreguntas(nuevaCantidad);
+    setIntento(generarIntento(nuevaCantidad));
+    setIndice(0);
+    setRespuestas(Array(nuevaCantidad).fill(null));
+    setPistaVisible(false);
+    setComodinesRestantes(2);
+    setOcultasPorPregunta(Array.from({ length: nuevaCantidad }, () => new Set()));
+    setRacha(0);
+    setPausado(false);
+    setPuntaje(0);
+    setFinalizado(false);
+    setGuardadoOk(null);
+  }
+
   const qIndex = intento.orden[indice];
   const pregunta = PREGUNTAS[qIndex];
-  // Opciones en el orden de este intento; cada una lleva su índice original
   const opcionesMostradas = useMemo(
-    () => intento.ordenOpciones[qIndex].map((original) => ({ texto: pregunta.opciones[original], original })),
+    () =>
+      intento.ordenOpciones[qIndex].map((original) => ({
+        texto: pregunta.opciones[original],
+        original,
+      })),
     [intento, qIndex, pregunta]
   );
+
   const elegida = respuestas[indice];
   const respondida = elegida !== null;
+  const ocultasActuales = ocultasPorPregunta[indice] || new Set();
   const porcentaje = Math.round((indice / total) * 100);
 
+  function leerPreguntaEnVoz() {
+    if (hablando) {
+      callar();
+      return;
+    }
+    const locucion = `${pregunta.texto}. Opciones: ${opcionesMostradas.map((o) => o.texto).join(". ")}`;
+    hablar(locucion);
+  }
+
+  function usarComodin5050() {
+    if (respondida || pausado || comodinesRestantes <= 0 || ocultasActuales.size > 0) return;
+    const posicionesIncorrectas = opcionesMostradas
+      .map((op, pos) => (op.original !== pregunta.correcta ? pos : -1))
+      .filter((pos) => pos !== -1);
+    const aOcultar = new Set(mezclar(posicionesIncorrectas).slice(0, 2));
+
+    setOcultasPorPregunta((prev) => {
+      const copia = [...prev];
+      copia[indice] = aOcultar;
+      return copia;
+    });
+    setComodinesRestantes((c) => c - 1);
+  }
+
   function seleccionar(posicionMostrada) {
-    if (respondida || pausado) return;
-    const correcta = opcionesMostradas[posicionMostrada].original === pregunta.correcta;
+    if (respondida || pausado || ocultasActuales.has(posicionMostrada)) return;
+    const esCorrecta = opcionesMostradas[posicionMostrada].original === pregunta.correcta;
     setRespuestas((prev) => {
       const nuevas = [...prev];
       nuevas[indice] = posicionMostrada;
       return nuevas;
     });
-    setRacha((r) => (correcta ? r + 1 : 0));
+    setRacha((r) => (esCorrecta ? r + 1 : 0));
+    if (vozSoportada) {
+      hablar(esCorrecta ? `¡Correcto! ${pregunta.explicacion}` : `Atención. ${pregunta.explicacion}`);
+    }
   }
 
   function anterior() {
@@ -313,7 +454,6 @@ export default function Quiz({ modoOscuro = false }) {
       setIndice((i) => i + 1);
       return;
     }
-    // Calcula el puntaje final a partir de las respuestas del intento
     const aciertos = respuestas.reduce((acc, r, pos) => {
       const q = PREGUNTAS[intento.orden[pos]];
       const original = intento.ordenOpciones[intento.orden[pos]][r];
@@ -355,44 +495,115 @@ export default function Quiz({ modoOscuro = false }) {
   }
 
   function reintentar() {
-    setIntento(generarIntento());
-    setIndice(0);
-    setRespuestas(Array(total).fill(null));
-    setRacha(0);
-    setPausado(false);
-    setPuntaje(0);
-    setFinalizado(false);
-    setGuardadoOk(null);
+    reiniciarConCantidad(cantidadPreguntas);
   }
+
+  const diagnosticoRedes = useMemo(() => {
+    if (!finalizado) return [];
+    const stats = {};
+    REDES_ORDEN.forEach((red) => {
+      stats[red] = { red, total: 0, ok: 0 };
+    });
+
+    intento.orden.forEach((qIdx, pos) => {
+      const p = PREGUNTAS[qIdx];
+      const r = respuestas[pos];
+      if (!stats[p.red]) stats[p.red] = { red: p.red, total: 0, ok: 0 };
+      stats[p.red].total += 1;
+      if (r !== null && intento.ordenOpciones[qIdx][r] === p.correcta) {
+        stats[p.red].ok += 1;
+      }
+    });
+
+    return Object.values(stats).filter((s) => s.total > 0);
+  }, [finalizado, intento, respuestas]);
+
+  const insignia = useMemo(() => obtenerInsignia(puntaje, total), [puntaje, total]);
 
   return (
     <div className={`quiz-pagina ${modoOscuro ? "modo-oscuro" : ""}`}>
       <header className="quiz-header">
         <h1>📝 Quiz de Redes Sociales</h1>
         <p>Pon a prueba lo que aprendiste sobre Instagram, Facebook, TikTok, WhatsApp y YouTube.</p>
-        <button type="button" className="quiz-btn-volver" onClick={() => navigate("/usuario/tutoriales")}>
-          ← Volver a Tutoriales
-        </button>
+
+        <div className="quiz-header-controles">
+          <button
+            type="button"
+            className="quiz-btn-volver"
+            onClick={() => navigate("/usuario/tutoriales")}
+          >
+            ← Volver a Tutoriales
+          </button>
+
+          {!finalizado && (
+            <div className="quiz-modo-selector" role="group" aria-label="Cantidad de preguntas">
+              <button
+                type="button"
+                className={cantidadPreguntas === 10 ? "quiz-modo-btn activo" : "quiz-modo-btn"}
+                onClick={() => reiniciarConCantidad(10)}
+              >
+                ⚡ Reto Rápido (10)
+              </button>
+              <button
+                type="button"
+                className={cantidadPreguntas === 20 ? "quiz-modo-btn activo" : "quiz-modo-btn"}
+                onClick={() => reiniciarConCantidad(20)}
+              >
+                📚 Completo (20)
+              </button>
+            </div>
+          )}
+        </div>
       </header>
 
       <main className="quiz-contenedor">
-        <div className="quiz-introduccion">
-          <h2>📚 ¿Cuánto aprendiste?</h2>
-          <p>
-            Responde las {total} preguntas. Las preguntas y opciones cambian en cada intento,
-            así que cada vez es un reto nuevo.
-          </p>
-        </div>
-
         {!finalizado ? (
           <>
             <div className="quiz-progreso-info">
-              <span>Pregunta {indice + 1} de {total}</span>
+              <span>
+                Pregunta {indice + 1} de {total} · <span className="quiz-chip-red">{pregunta.red}</span>
+              </span>
               <span className="quiz-racha">{racha > 1 ? `🔥 Racha: ${racha}` : ""}</span>
-              <span>{porcentaje}%</span>
+
+              <div className="quiz-herramientas-pregunta">
+                {vozSoportada && (
+                  <button
+                    type="button"
+                    className={hablando ? "quiz-btn-herramienta activo" : "quiz-btn-herramienta"}
+                    onClick={leerPreguntaEnVoz}
+                  >
+                    {hablando ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                    {hablando ? "Detener" : "Escuchar"}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className={pistaVisible ? "quiz-btn-herramienta activo" : "quiz-btn-herramienta"}
+                  disabled={respondida || pausado}
+                  onClick={() => setPistaVisible((v) => !v)}
+                >
+                  <Lightbulb size={14} /> Pista
+                </button>
+
+                <button
+                  type="button"
+                  className="quiz-btn-5050"
+                  disabled={respondida || pausado || comodinesRestantes <= 0 || ocultasActuales.size > 0}
+                  onClick={usarComodin5050}
+                >
+                  🪄 50/50 ({comodinesRestantes})
+                </button>
+              </div>
             </div>
 
-            <div className="quiz-barra" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={porcentaje}>
+            <div
+              className="quiz-barra"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={porcentaje}
+            >
               <div className="quiz-barra-relleno" style={{ width: `${porcentaje}%` }} />
             </div>
 
@@ -406,13 +617,29 @@ export default function Quiz({ modoOscuro = false }) {
               </section>
             ) : (
               <section className="quiz-tarjeta">
+                {pregunta.escena && (
+                  <div className="quiz-escena-celular" aria-label="Situación en pantalla">
+                    <Smartphone size={15} aria-hidden="true" />
+                    <strong>{pregunta.escena.app}:</strong>
+                    <span>{pregunta.escena.mensaje}</span>
+                  </div>
+                )}
+
                 <h2 className="quiz-pregunta">
                   {indice + 1}. {pregunta.texto}
                 </h2>
 
+                {pistaVisible && !respondida && (
+                  <div className="quiz-pista-caja">
+                    💡 <strong>Pista amable:</strong> {pregunta.pista}
+                  </div>
+                )}
+
                 <div role="radiogroup" aria-label="Opciones de respuesta">
                   {opcionesMostradas.map((op, pos) => {
+                    const eliminada = ocultasActuales.has(pos);
                     let clases = "quiz-opcion";
+                    if (eliminada) clases += " eliminada-5050";
                     if (respondida) {
                       clases += " deshabilitada";
                       if (op.original === pregunta.correcta) clases += " correcta";
@@ -426,9 +653,10 @@ export default function Quiz({ modoOscuro = false }) {
                           value={pos}
                           checked={elegida === pos}
                           onChange={() => seleccionar(pos)}
-                          disabled={respondida}
+                          disabled={respondida || eliminada}
                         />
-                        {op.texto}
+                        <span>{op.texto}</span>
+                        {eliminada && <small className="quiz-etiqueta-5050">Descartada</small>}
                       </label>
                     );
                   })}
@@ -449,13 +677,27 @@ export default function Quiz({ modoOscuro = false }) {
 
             {!pausado && (
               <div className="quiz-acciones quiz-acciones-varias">
-                <button type="button" className="quiz-boton secundario" onClick={anterior} disabled={indice === 0}>
+                <button
+                  type="button"
+                  className="quiz-boton secundario"
+                  onClick={anterior}
+                  disabled={indice === 0}
+                >
                   ← Anterior
                 </button>
-                <button type="button" className="quiz-boton secundario" onClick={() => setPausado(true)}>
+                <button
+                  type="button"
+                  className="quiz-boton secundario"
+                  onClick={() => setPausado(true)}
+                >
                   ⏸ Pausar
                 </button>
-                <button type="button" className="quiz-boton" disabled={!respondida} onClick={siguiente}>
+                <button
+                  type="button"
+                  className="quiz-boton"
+                  disabled={!respondida}
+                  onClick={siguiente}
+                >
                   {indice === total - 1 ? "Finalizar" : "Siguiente →"}
                 </button>
               </div>
@@ -463,9 +705,28 @@ export default function Quiz({ modoOscuro = false }) {
           </>
         ) : (
           <section className="quiz-tarjeta quiz-resultado">
+            <div className="quiz-insignia-badge">
+              <Award size={18} aria-hidden="true" />
+              <span>{insignia.titulo}</span>
+            </div>
             <h2>¡Quiz completado! 🎉</h2>
-            <div className="quiz-puntaje">{puntaje}/{total}</div>
+            <div className="quiz-puntaje">
+              {puntaje}/{total}
+            </div>
             <p>{mensajePorPuntaje(puntaje, total)}</p>
+            <p className="quiz-insignia-sub">{insignia.detalle}</p>
+
+            <div className="quiz-diagnostico-redes" aria-label="Diagnóstico por red social">
+              {diagnosticoRedes.map((item) => (
+                <div key={item.red} className="quiz-diag-item">
+                  <strong>{item.red}</strong>
+                  <span>
+                    {item.ok}/{item.total}
+                  </span>
+                </div>
+              ))}
+            </div>
+
             <p className="quiz-mejor-puntaje">
               {puntaje > mejorAnterior && mejorAnterior > 0
                 ? `🎉 ¡Nuevo mejor puntaje! Antes: ${mejorAnterior}/${total}`
@@ -474,13 +735,19 @@ export default function Quiz({ modoOscuro = false }) {
                 : `🏆 Tu mejor puntaje es ${mejorPuntaje}/${total}`}
             </p>
             {guardadoOk === false && (
-              <p className="quiz-aviso">No se pudo guardar el resultado en el servidor. Revisa tu conexión.</p>
+              <p className="quiz-aviso">
+                No se pudo guardar el resultado en el servidor. Revisa tu conexión.
+              </p>
             )}
             <div className="quiz-acciones-varias">
               <button type="button" className="quiz-boton" onClick={reintentar}>
                 Volver a intentar
               </button>
-              <button type="button" className="quiz-boton secundario" onClick={() => navigate("/usuario/tutoriales")}>
+              <button
+                type="button"
+                className="quiz-boton secundario"
+                onClick={() => navigate("/usuario/tutoriales")}
+              >
                 Repasar tutoriales
               </button>
             </div>
