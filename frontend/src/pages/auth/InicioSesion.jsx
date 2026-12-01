@@ -53,11 +53,11 @@ export default function InicioSesion() {
           <span className="login-badge">Bienvenido de nuevo</span>
           <h2>Iniciar sesión</h2>
           <p className="login-subtitle">
-            Ingresa con tu número de celular y tu contraseña para continuar.
+            Ingresa con tu número de celular.
           </p>
 
           <form onSubmit={manejarInicioSesion}>
-            <label htmlFor="telefono"> INGRESA TU NUMERO DE CEDULA</label>
+            <label htmlFor="telefono"> INGRESA TU NUMERO DE CELULAR</label>
             <div className="login-input-wrap">
               <input
                 id="telefono"
