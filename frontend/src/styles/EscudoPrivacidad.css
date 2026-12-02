@@ -49,98 +49,48 @@
 .escudo-encabezado {
   background: linear-gradient(135deg, var(--azul), var(--azul-secundario));
   color: var(--blanco);
-  padding: 20px 28px 24px;
+  padding: 12px 20px 14px;      /* antes: 20px 28px 24px */
   border-bottom: 5px solid var(--naranja);
 }
 
 .escudo-barra-superior {
   max-width: 1140px;
-  margin: 0 auto 16px;
+  margin: 0 auto 10px;          /* antes: 0 auto 16px */
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;                    /* antes: 14px */
 }
 
 .escudo-btn-volver {
   background: var(--naranja);
   color: var(--blanco);
   border: none;
-  padding: 10px 18px;
+  padding: 7px 14px;            /* antes: 10px 18px */
   border-radius: 10px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;              /* antes: 14px */
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.escudo-btn-volver:hover {
-  background: var(--naranja-oscuro);
-  transform: translateY(-2px);
-}
-
-.escudo-medidor-escudo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.14);
-  padding: 8px 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.medidor-pill {
-  width: 120px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.medidor-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #FFB347, var(--naranja));
-  border-radius: 99px;
-  transition: width 0.3s ease;
-}
-
-.btn-accesibilidad {
-  background: var(--blanco);
-  color: var(--azul);
-  border: none;
-  padding: 9px 16px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.btn-accesibilidad:hover,
-.btn-accesibilidad.activo {
-  background: var(--naranja);
-  color: var(--blanco);
-}
-
 .escudo-encabezado h1 {
   max-width: 1140px;
-  margin: 0 auto 8px;
+  margin: 0 auto 4px;           /* antes: 0 auto 8px */
   text-align: center;
-  font-size: 30px;
+  font-size: 24px;              /* antes: 30px */
   font-weight: 800;
   line-height: 1.2;
 }
 
 .escudo-encabezado > p {
   max-width: 780px;
-  margin: 0 auto 18px;
+  margin: 0 auto 10px;          /* antes: 0 auto 18px */
   text-align: center;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;              /* antes: 15px */
+  line-height: 1.5;             /* antes: 1.6 */
   opacity: 0.95;
 }
 
@@ -149,7 +99,7 @@
   max-width: 520px;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.12);
-  padding: 12px 16px;
+  padding: 8px 12px;            /* antes: 12px 16px */
   border-radius: 14px;
 }
 
@@ -157,8 +107,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: 12px;              /* antes: 13px */
+  margin-bottom: 6px;           /* antes: 8px */
 }
 
 .progreso-completo {

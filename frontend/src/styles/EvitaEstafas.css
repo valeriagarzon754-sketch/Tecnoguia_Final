@@ -33,54 +33,44 @@
   background: linear-gradient(135deg, var(--azul), var(--azul-secundario));
   color: white;
   text-align: center;
-  padding: 48px 20px;
+  padding: 20px 20px;          /* antes: 48px 20px */
   border-bottom: 5px solid var(--naranja);
-}
-
-.estafas-encabezado-contenido {
-  max-width: 900px;
-  margin: auto;
 }
 
 .estafas-etiqueta {
   display: inline-block;
   color: #FFD0A9;
-  font-size: 13px;
+  font-size: 11px;             /* antes: 13px */
   font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;          /* antes: 10px */
 }
 
 .estafas-encabezado h1 {
-  font-size: 38px;
+  font-size: 28px;             /* antes: 38px */
   font-weight: 800;
-  margin: 5px 0 10px;
+  margin: 4px 0 6px;           /* antes: 5px 0 10px */
 }
 
 .estafas-encabezado p {
   max-width: 750px;
   margin: auto;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 15px;            
+  line-height: 1.5;            
 }
 
 .estafas-btn-volver {
-  margin-top: 25px;
+  margin-top: 14px;           
   background: var(--naranja);
   color: white;
   border: none;
-  padding: 13px 23px;
+  padding: 9px 18px;           
   border-radius: 10px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;          
   font-weight: 600;
   cursor: pointer;
   transition: 0.25s;
-}
-
-.estafas-btn-volver:hover {
-  background: var(--naranja-oscuro);
-  transform: translateY(-2px);
 }
 
 /* ACCESIBILIDAD */
