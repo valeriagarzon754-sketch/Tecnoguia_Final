@@ -31,12 +31,12 @@ export default function RestablecerPassword() {
         body: JSON.stringify({ token, contrasena }),
       });
 
-      const datos = await res.json();
+      const datos = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         setMensaje({
           tipo: "error",
-          texto: datos.detail || "No se pudo cambiar la contraseña.",
+          texto: typeof datos.detail === "string" ? datos.detail : "No se pudo cambiar la contraseña.",
         });
         return;
       }
