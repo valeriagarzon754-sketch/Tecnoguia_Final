@@ -1,4 +1,5 @@
-export { API_URL } from "../../api/config.js";
+import { API_URL } from "../../api/config.js";
+export { API_URL };
 
 export const SLUG_RE = /^[a-z0-9_-]+$/;
 
