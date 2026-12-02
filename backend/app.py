@@ -4,17 +4,16 @@ import logging
 import os
 import re
 import secrets
-import smtplib
 import urllib.parse
 import urllib.request
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
-from email.message import EmailMessage
+from decimal import Decimal
 from typing import Literal, Optional
 
 import jwt
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from openai import OpenAI
@@ -28,8 +27,13 @@ from models import (
     Actividad,
     CodigoOTP,
     ContactoEmergencia,
+    LugarGuardado,
+    PreferenciasUsuario,
+    PreguntaQuiz,
     ProgresoUsuario,
+    Quiz,
     ResultadoQuiz,
+    RespuestaQuiz,
     Tutorial,
     Usuario,
 )
@@ -44,7 +48,6 @@ SECRET_KEY = os.getenv("SECRET_KEY", "clave_secreta_super_segura")
 ALGORITMO = "HS256"
 HORAS_SESION = 8
 MINUTOS_RECUPERACION = 15
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 logger = logging.getLogger("tecnoguia")
 
@@ -115,7 +118,7 @@ def crear_token_recuperacion(usuario: Usuario) -> str:
     datos = {
         "sub": str(usuario.id),
         "tipo": "recuperar",
-        # Huella de la contraseña actual: si la contraseña cambia, el enlace deja de servir
+        # Huella de la contraseña actual: si la contraseña cambia, el token deja de servir
         "huella": usuario.contrasena_hash[-12:],
         "exp": expira,
     }
@@ -158,34 +161,6 @@ def registrar_actividad(db: Session, usuario_id: int, accion: str) -> None:
 
 
 # ==========================
-# CORREO
-# ==========================
-
-def enviar_correo_recuperacion(destino: str, nombre: str, enlace: str) -> None:
-    host = os.getenv("SMTP_HOST")
-    if not host:
-        raise RuntimeError("SMTP_HOST no está configurado.")
-
-    usuario_smtp = os.getenv("SMTP_USER")
-    mensaje = EmailMessage()
-    mensaje["Subject"] = "Recuperar contraseña - Tecnoguía"
-    mensaje["From"] = os.getenv("SMTP_FROM", usuario_smtp)
-    mensaje["To"] = destino
-    mensaje.set_content(
-        f"Hola {nombre},\n\n"
-        "Recibimos una solicitud para restablecer tu contraseña de Tecnoguía.\n"
-        f"Abre este enlace para crear una nueva contraseña (vence en {MINUTOS_RECUPERACION} minutos):\n\n"
-        f"{enlace}\n\n"
-        "Si no fuiste tú, puedes ignorar este mensaje."
-    )
-
-    with smtplib.SMTP(host, int(os.getenv("SMTP_PORT", "587"))) as servidor:
-        servidor.starttls()
-        servidor.login(usuario_smtp, os.getenv("SMTP_PASSWORD", ""))
-        servidor.send_message(mensaje)
-
-
-# ==========================
 # ESQUEMAS (datos que recibe la API)
 # ==========================
 
@@ -198,11 +173,6 @@ class RegistroDatos(BaseModel):
     nombre: str
     telefono: str
     contrasena: str = Field(min_length=6)
-    correo: Optional[str] = None
-
-
-class RecuperarSolicitudDatos(BaseModel):
-    correo: str
 
 
 class RecuperarRestablecerDatos(BaseModel):
@@ -230,12 +200,11 @@ class ChatDatos(BaseModel):
 class QuizDatos(BaseModel):
     puntaje: int = 0
     total_preguntas: int = 0
-    quiz_slug: str = "redes_sociales"
+    quiz_slug: str = "quiz_redes_sociales"
 
 
 class UsuarioEditar(BaseModel):
     nombre: str
-    correo: str
     estado: Literal["activo", "inactivo"]
     telefono: Optional[str] = None
 
@@ -248,7 +217,6 @@ def vista_usuario(u: Usuario) -> dict:
     return {
         "id": u.id,
         "nombre": u.nombre,
-        "correo": u.correo,
         "telefono": u.telefono,
         "rol": "Administrador" if u.rol == "admin" else "Usuario",
         "rol_codigo": u.rol,
@@ -260,7 +228,7 @@ def vista_usuario(u: Usuario) -> dict:
 def vista_actividad(a: Actividad) -> dict:
     return {
         "usuario": a.usuario.nombre,
-        "correo": a.usuario.correo,
+        "telefono": a.usuario.telefono,
         "accion": a.accion,
         "fecha": a.fecha.strftime("%d/%m/%Y"),
         "hora": a.fecha.strftime("%I:%M %p"),
@@ -306,7 +274,7 @@ def iniciar_sesion(datos: LoginDatos, db: Session = Depends(get_db)) -> dict:
         "usuario": {
             "id": usuario.id,
             "nombre": usuario.nombre,
-            "correo": usuario.correo,
+            "telefono": usuario.telefono,
             "rol": usuario.rol,
         },
         "redirect": "/administrador" if usuario.rol == "admin" else "/inicio-usuario",
@@ -323,15 +291,10 @@ def registrar(datos: RegistroDatos, db: Session = Depends(get_db)) -> dict:
     if db.scalar(select(Usuario).where(Usuario.telefono == telefono)):
         raise HTTPException(status_code=409, detail="Ya existe una cuenta con ese número de celular.")
 
-    # El correo es opcional: si no se envía, la base usa uno interno único
-    correo = (datos.correo or "").strip().lower() or correo_interno(telefono)
-    if db.scalar(select(Usuario).where(Usuario.correo == correo)):
-        raise HTTPException(status_code=409, detail="Ya existe una cuenta registrada con ese correo.")
-
     # El rol no se recibe del cliente: todo registro nuevo es "usuario"
     nuevo = Usuario(
         nombre=nombre,
-        correo=correo,
+        correo=correo_interno(telefono),  # la columna es NOT NULL y UNIQUE; no se expone en la API
         telefono=telefono,
         contrasena_hash=generate_password_hash(datos.contrasena),
         rol="usuario",
@@ -434,7 +397,7 @@ def verificar_recuperacion_telefono(datos: RecuperarTelefonoVerificarDatos, db: 
 
     otp.usado = True
     db.commit()
-    # Token de un solo uso para el endpoint que ya existe: /api/auth/recuperar/restablecer
+    # Token de un solo uso para el endpoint de restablecer contraseña
     return {"token": crear_token_recuperacion(usuario)}
 
 
@@ -452,7 +415,7 @@ def restablecer_contrasena(datos: RecuperarRestablecerDatos, db: Session = Depen
     if usuario is None or usuario.estado != "activo":
         raise HTTPException(status_code=400, detail="El enlace de recuperación no es válido.")
 
-    # El enlace solo sirve una vez: si la contraseña ya cambió, la huella no coincide
+    # El token solo sirve una vez: si la contraseña ya cambió, la huella no coincide
     if payload.get("huella") != usuario.contrasena_hash[-12:]:
         raise HTTPException(status_code=400, detail="El enlace de recuperación ya fue usado.")
 
@@ -464,7 +427,7 @@ def restablecer_contrasena(datos: RecuperarRestablecerDatos, db: Session = Depen
 
 @app.get("/api/auth/yo")
 def datos_sesion(usuario: Usuario = Depends(usuario_actual)) -> dict:
-    return {"id": usuario.id, "nombre": usuario.nombre, "correo": usuario.correo, "rol": usuario.rol}
+    return {"id": usuario.id, "nombre": usuario.nombre, "telefono": usuario.telefono, "rol": usuario.rol}
 
 
 # ==========================
@@ -629,7 +592,7 @@ def eliminar_contacto(
 
 
 # ==========================
-# QUIZ, MAPA Y CHAT (usuario)
+# QUIZ Y CHAT CON IA (usuario)
 # ==========================
 
 @app.post("/api/quiz")
@@ -638,11 +601,17 @@ def guardar_resultado_quiz(
     usuario: Usuario = Depends(solo_rol("usuario")),
     db: Session = Depends(get_db),
 ) -> dict:
-    porcentaje = round((datos.puntaje / datos.total_preguntas) * 100) if datos.total_preguntas else 0
+    quiz = db.scalar(select(Quiz).where(Quiz.slug == datos.quiz_slug))
+    if quiz is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"El quiz '{datos.quiz_slug}' no existe en la tabla quizzes.",
+        )
 
+    porcentaje = round((datos.puntaje / datos.total_preguntas) * 100) if datos.total_preguntas else 0
     db.add(ResultadoQuiz(
         usuario_id=usuario.id,
-        quiz_slug=datos.quiz_slug,
+        quiz_id=quiz.id,
         puntaje=datos.puntaje,
         total_preguntas=datos.total_preguntas,
         porcentaje=porcentaje,
@@ -666,7 +635,7 @@ def resultados_quiz(
     ).all()
     return [
         {
-            "quiz": r.quiz_slug,
+            "quiz": r.quiz.slug,
             "puntaje": r.puntaje,
             "total_preguntas": r.total_preguntas,
             "porcentaje": r.porcentaje,
@@ -674,16 +643,6 @@ def resultados_quiz(
         }
         for r in filas
     ]
-
-
-@app.get("/api/lugares")
-def obtener_lugares(usuario: Usuario = Depends(solo_rol("usuario"))) -> list:
-    return []
-
-
-@app.post("/api/lugares")
-def guardar_lugar(datos: dict, usuario: Usuario = Depends(solo_rol("usuario"))) -> dict:
-    return {"success": True, "mensaje": "Lugar recibido correctamente", "lugar": datos}
 
 
 @app.post("/api/chat")
@@ -770,17 +729,12 @@ def editar_usuario_admin(
         raise HTTPException(status_code=404, detail="Usuario no encontrado.")
 
     nombre = datos.nombre.strip()
-    correo = datos.correo.strip().lower()
-    if not nombre or not correo:
-        raise HTTPException(status_code=400, detail="Nombre y correo son obligatorios.")
+    if not nombre:
+        raise HTTPException(status_code=400, detail="El nombre es obligatorio.")
 
     # El administrador no puede desactivarse a sí mismo
     if usuario.id == admin.id and datos.estado == "inactivo":
         raise HTTPException(status_code=400, detail="No puedes desactivar tu propia cuenta de administrador.")
-
-    otro = db.scalar(select(Usuario).where(Usuario.correo == correo, Usuario.id != usuario_id))
-    if otro:
-        raise HTTPException(status_code=409, detail="Ese correo ya está registrado por otro usuario.")
 
     if datos.telefono and datos.telefono.strip():
         telefono = normalizar_telefono(datos.telefono)
@@ -790,11 +744,10 @@ def editar_usuario_admin(
         usuario.telefono = telefono
 
     usuario.nombre = nombre
-    usuario.correo = correo
     usuario.estado = datos.estado
     db.commit()
 
-    registrar_actividad(db, admin.id, f"Editó al usuario {usuario.correo}")
+    registrar_actividad(db, admin.id, f"Editó al usuario {usuario.telefono}")
     return vista_usuario(usuario)
 
 
@@ -825,22 +778,172 @@ def listar_actividades_admin(
 
 
 # ==========================
-# LOGIN CON CELULAR (código por SMS)
+# TUTORIALES (administrador)
+# ==========================
+
+class TutorialDatos(BaseModel):
+    slug: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9_-]+$")
+    titulo: str = Field(min_length=1, max_length=150)
+    red: str = Field(default="General", max_length=50)
+    descripcion: Optional[str] = None
+    icono: Optional[str] = Field(default=None, max_length=50)
+    duracion: Optional[str] = Field(default=None, max_length=30)
+    resumen: Optional[str] = None
+    seguridad: Optional[str] = None
+    orden: int = 0
+    publicado: bool = True
+
+
+def _tutorial_a_dict(t: Tutorial) -> dict:
+    return {
+        "id": t.id,
+        "slug": t.slug,
+        "titulo": t.titulo,
+        "red": t.red,
+        "descripcion": t.descripcion,
+        "icono": t.icono,
+        "duracion": t.duracion,
+        "resumen": t.resumen,
+        "seguridad": t.seguridad,
+        "orden": t.orden,
+        "publicado": t.publicado,
+        "fecha_creacion": t.fecha_creacion,
+    }
+
+
+@app.get("/api/admin/tutoriales")
+def admin_listar_tutoriales(
+    admin: Usuario = Depends(solo_rol("admin")),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    tutoriales = db.scalars(select(Tutorial).order_by(Tutorial.orden, Tutorial.id)).all()
+    return [_tutorial_a_dict(t) for t in tutoriales]
+
+
+@app.post("/api/admin/tutoriales", status_code=201)
+def admin_crear_tutorial(
+    datos: TutorialDatos,
+    admin: Usuario = Depends(solo_rol("admin")),
+    db: Session = Depends(get_db),
+) -> dict:
+    if db.scalar(select(Tutorial).where(Tutorial.slug == datos.slug)):
+        raise HTTPException(status_code=409, detail="Ya existe un tutorial con ese slug.")
+
+    tutorial = Tutorial(**datos.model_dump(), creado_por_id=admin.id)
+    db.add(tutorial)
+    db.commit()
+    db.refresh(tutorial)
+    return _tutorial_a_dict(tutorial)
+
+
+@app.delete("/api/admin/tutoriales/{tutorial_id}", status_code=204)
+def admin_eliminar_tutorial(
+    tutorial_id: int,
+    admin: Usuario = Depends(solo_rol("admin")),
+    db: Session = Depends(get_db),
+) -> Response:
+    tutorial = db.get(Tutorial, tutorial_id)
+    if not tutorial:
+        raise HTTPException(status_code=404, detail="Tutorial no encontrado.")
+
+    db.delete(tutorial)
+    db.commit()
+    return Response(status_code=204)
+
+
+# ==========================
+# QUIZZES (administrador)
+# ==========================
+
+class RespuestaDatos(BaseModel):
+    texto: str = Field(min_length=1, max_length=255)
+    es_correcta: bool = False
+    orden: int = 0
+
+
+class PreguntaDatos(BaseModel):
+    quiz_slug: str = Field(min_length=1, max_length=50, pattern=r"^[a-z0-9_-]+$")
+    tema: str = Field(min_length=1, max_length=50)
+    orden: int = Field(ge=0)
+    texto: str = Field(min_length=1)
+    explicacion: str = Field(min_length=1)
+    respuestas: list[RespuestaDatos] = Field(min_length=2, max_length=6)
+
+
+@app.get("/api/admin/quizzes")
+def admin_listar_quizzes(
+    admin: Usuario = Depends(solo_rol("admin")),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    quizzes = db.scalars(select(Quiz).order_by(Quiz.slug)).all()
+    return [
+        {
+            "quiz_slug": q.slug,
+            "titulo": q.titulo,
+            "total_preguntas": len(q.preguntas),
+        }
+        for q in quizzes
+    ]
+
+
+@app.post("/api/admin/preguntas", status_code=201)
+def admin_crear_pregunta(
+    datos: PreguntaDatos,
+    admin: Usuario = Depends(solo_rol("admin")),
+    db: Session = Depends(get_db),
+) -> dict:
+    if sum(1 for r in datos.respuestas if r.es_correcta) != 1:
+        raise HTTPException(status_code=400, detail="Marca exactamente una respuesta como correcta.")
+    if any(not r.texto.strip() for r in datos.respuestas):
+        raise HTTPException(status_code=400, detail="Todas las respuestas deben tener texto.")
+
+    quiz = db.scalar(select(Quiz).where(Quiz.slug == datos.quiz_slug))
+    if quiz is None:
+        quiz = Quiz(
+            slug=datos.quiz_slug,
+            titulo=datos.quiz_slug.replace("_", " ").capitalize(),
+            creado_por_id=admin.id,
+        )
+        db.add(quiz)
+        db.flush()
+
+    if db.scalar(
+        select(PreguntaQuiz).where(PreguntaQuiz.quiz_id == quiz.id, PreguntaQuiz.orden == datos.orden)
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Ya existe la pregunta {datos.orden} en el quiz '{datos.quiz_slug}'.",
+        )
+
+    pregunta = PreguntaQuiz(
+        quiz_id=quiz.id,
+        tema=datos.tema.strip(),
+        orden=datos.orden,
+        texto=datos.texto.strip(),
+        explicacion=datos.explicacion.strip(),
+    )
+    for r in datos.respuestas:
+        pregunta.respuestas.append(RespuestaQuiz(
+            texto=r.texto.strip(),
+            es_correcta=r.es_correcta,
+            orden=r.orden,
+        ))
+
+    db.add(pregunta)
+    db.commit()
+    db.refresh(pregunta)
+
+    registrar_actividad(db, admin.id, f"Agregó la pregunta {datos.orden} al quiz {datos.quiz_slug}")
+    return {"id": pregunta.id, "quiz_slug": quiz.slug, "orden": pregunta.orden}
+
+
+# ==========================
+# OTP (SMS) Y HELPERS DE TELÉFONO
 # ==========================
 
 OTP_MINUTOS = 5
 OTP_MAX_INTENTOS = 5
 OTP_ESPERA_SEGUNDOS = 60
-
-
-class OtpSolicitarDatos(BaseModel):
-    telefono: str
-
-
-class OtpVerificarDatos(BaseModel):
-    telefono: str
-    codigo: str = Field(min_length=6, max_length=6)
-    nombre: Optional[str] = None
 
 
 def normalizar_telefono(raw: str) -> str:
@@ -857,7 +960,7 @@ def normalizar_telefono(raw: str) -> str:
 
 
 def correo_interno(telefono: str) -> str:
-    """Correo ficticio único para cuentas creadas solo con celular (la base lo exige)."""
+    """Valor técnico para la columna correo (NOT NULL y UNIQUE). No se muestra en la API."""
     return f"cel{telefono.replace('+', '')}@tecnoguia.local"
 
 
@@ -881,17 +984,195 @@ def enviar_sms(telefono: str, texto: str) -> bool:
         return respuesta.status in (200, 201)
 
 
-def respuesta_sesion(usuario: Usuario) -> dict:
+# ==========================
+# PREFERENCIAS (usuario)
+# ==========================
+
+class PreferenciasDatos(BaseModel):
+    tamano_texto: Optional[int] = Field(default=None, ge=50, le=200)
+    modo_oscuro: Optional[bool] = None
+    comandos_voz: Optional[bool] = None
+    leer_en_voz: Optional[bool] = None
+    notificaciones: Optional[bool] = None
+
+
+def _preferencias_de(db: Session, usuario: Usuario) -> PreferenciasUsuario:
+    prefs = db.get(PreferenciasUsuario, usuario.id)
+    if prefs is None:
+        prefs = PreferenciasUsuario(usuario_id=usuario.id)
+        db.add(prefs)
+        db.commit()
+        db.refresh(prefs)
+    return prefs
+
+
+def _preferencias_a_dict(p: PreferenciasUsuario) -> dict:
     return {
-        "access_token": crear_token(usuario),
-        "token_type": "bearer",
-        "usuario": {
-            "id": usuario.id,
-            "nombre": usuario.nombre,
-            "correo": usuario.correo,
-            "rol": usuario.rol,
-        },
-        "redirect": "/administrador" if usuario.rol == "admin" else "/inicio-usuario",
+        "tamano_texto": p.tamano_texto,
+        "modo_oscuro": p.modo_oscuro,
+        "comandos_voz": p.comandos_voz,
+        "leer_en_voz": p.leer_en_voz,
+        "notificaciones": p.notificaciones,
     }
 
 
+@app.get("/api/preferencias")
+def ver_preferencias(
+    usuario: Usuario = Depends(solo_rol("usuario")),
+    db: Session = Depends(get_db),
+) -> dict:
+    return _preferencias_a_dict(_preferencias_de(db, usuario))
+
+
+@app.put("/api/preferencias")
+def actualizar_preferencias(
+    datos: PreferenciasDatos,
+    usuario: Usuario = Depends(solo_rol("usuario")),
+    db: Session = Depends(get_db),
+) -> dict:
+    prefs = _preferencias_de(db, usuario)
+    for campo, valor in datos.model_dump(exclude_none=True).items():
+        setattr(prefs, campo, valor)
+    db.commit()
+    db.refresh(prefs)
+    return _preferencias_a_dict(prefs)
+
+
+# ==========================
+# LUGARES GUARDADOS (usuario)
+# ==========================
+
+class LugarDatos(BaseModel):
+    nombre: str = Field(min_length=1, max_length=150)
+    categoria: Optional[str] = Field(default=None, max_length=50)
+    direccion: Optional[str] = Field(default=None, max_length=255)
+    latitud: float = Field(ge=-90, le=90)
+    longitud: float = Field(ge=-180, le=180)
+
+
+def _lugar_a_dict(l: LugarGuardado) -> dict:
+    return {
+        "id": l.id,
+        "nombre": l.nombre,
+        "categoria": l.categoria,
+        "direccion": l.direccion,
+        "latitud": float(l.latitud),
+        "longitud": float(l.longitud),
+        "fecha_creacion": l.fecha_creacion.strftime("%d/%m/%Y %H:%M"),
+    }
+
+
+@app.get("/api/lugares")
+def listar_lugares(
+    usuario: Usuario = Depends(solo_rol("usuario")),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    lugares = db.scalars(
+        select(LugarGuardado)
+        .where(LugarGuardado.usuario_id == usuario.id)
+        .order_by(LugarGuardado.fecha_creacion.desc())
+    ).all()
+    return [_lugar_a_dict(l) for l in lugares]
+
+
+@app.post("/api/lugares", status_code=201)
+def guardar_lugar(
+    datos: LugarDatos,
+    usuario: Usuario = Depends(solo_rol("usuario")),
+    db: Session = Depends(get_db),
+) -> dict:
+    lugar = LugarGuardado(
+        usuario_id=usuario.id,
+        nombre=datos.nombre.strip(),
+        categoria=datos.categoria,
+        direccion=datos.direccion,
+        latitud=Decimal(str(datos.latitud)),
+        longitud=Decimal(str(datos.longitud)),
+    )
+    db.add(lugar)
+    db.commit()
+    db.refresh(lugar)
+    registrar_actividad(db, usuario.id, f"Guardó el lugar: {lugar.nombre}")
+    return _lugar_a_dict(lugar)
+
+
+@app.delete("/api/lugares/{lugar_id}")
+def eliminar_lugar(
+    lugar_id: int,
+    usuario: Usuario = Depends(solo_rol("usuario")),
+    db: Session = Depends(get_db),
+) -> dict:
+    lugar = db.scalar(
+        select(LugarGuardado).where(
+            LugarGuardado.id == lugar_id,
+            LugarGuardado.usuario_id == usuario.id,
+        )
+    )
+    if lugar is None:
+        raise HTTPException(status_code=404, detail="Lugar no encontrado.")
+    db.delete(lugar)
+    db.commit()
+    return {"success": True}
+
+
+# ==========================
+# TÍTULOS PARA /docs
+# ==========================
+
+TITULOS_RUTAS = {
+    ("GET", "/"): "Inicio de la API",
+    ("GET", "/api/health"): "Estado del servidor",
+
+    # Autenticación
+    ("POST", "/api/auth/login"): "Iniciar sesión",
+    ("POST", "/api/auth/registro"): "Registrar usuario",
+    ("POST", "/api/auth/recuperar/telefono/solicitar"): "Pedir código de recuperación por SMS",
+    ("POST", "/api/auth/recuperar/telefono/verificar"): "Verificar código de recuperación",
+    ("POST", "/api/auth/recuperar/restablecer"): "Restablecer contraseña",
+    ("GET", "/api/auth/yo"): "Datos de la sesión actual",
+
+    # Tutoriales y progreso
+    ("GET", "/api/tutoriales"): "Listar tutoriales con mi progreso",
+    ("GET", "/api/progreso"): "Ver mi progreso",
+    ("POST", "/api/progreso"): "Guardar progreso de un tutorial",
+
+    # Contactos de emergencia
+    ("GET", "/api/emergencia/contactos"): "Listar mis contactos de emergencia",
+    ("POST", "/api/emergencia/contactos"): "Agregar contacto de emergencia",
+    ("DELETE", "/api/emergencia/contactos/{contacto_id}"): "Eliminar contacto de emergencia",
+
+    # Quiz y chat con IA
+    ("POST", "/api/quiz"): "Guardar resultado de un quiz",
+    ("GET", "/api/quiz/resultados"): "Ver mis resultados de quiz",
+    ("POST", "/api/chat"): "Preguntar a TecnoIA (OpenAI)",
+
+    # Preferencias
+    ("GET", "/api/preferencias"): "Ver mis preferencias",
+    ("PUT", "/api/preferencias"): "Cambiar mis preferencias",
+
+    # Lugares guardados
+    ("GET", "/api/lugares"): "Listar mis lugares guardados",
+    ("POST", "/api/lugares"): "Guardar un lugar",
+    ("DELETE", "/api/lugares/{lugar_id}"): "Eliminar un lugar guardado",
+
+    # Administrador: resumen y usuarios
+    ("GET", "/api/admin/resumen"): "Admin: resumen general",
+    ("GET", "/api/admin/usuarios"): "Admin: listar usuarios",
+    ("GET", "/api/admin/usuarios/{usuario_id}"): "Admin: ver detalle de usuario",
+    ("PUT", "/api/admin/usuarios/{usuario_id}"): "Admin: editar usuario",
+    ("DELETE", "/api/admin/usuarios/{usuario_id}"): "Admin: eliminar usuario",
+    ("GET", "/api/admin/actividades"): "Admin: listar actividades",
+
+    # Administrador: tutoriales y quizzes
+    ("GET", "/api/admin/tutoriales"): "Admin: listar tutoriales",
+    ("POST", "/api/admin/tutoriales"): "Admin: crear tutorial",
+    ("DELETE", "/api/admin/tutoriales/{tutorial_id}"): "Admin: eliminar tutorial",
+    ("GET", "/api/admin/quizzes"): "Admin: listar quizzes",
+    ("POST", "/api/admin/preguntas"): "Admin: crear pregunta de quiz",
+}
+
+for ruta in app.routes:
+    for metodo in getattr(ruta, "methods", set()):
+        titulo = TITULOS_RUTAS.get((metodo, ruta.path))
+        if titulo:
+            ruta.summary = titulo

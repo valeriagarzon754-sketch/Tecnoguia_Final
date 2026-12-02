@@ -61,12 +61,6 @@ class Usuario(Base):
     lugares: Mapped[list["LugarGuardado"]] = relationship(
         back_populates="usuario", cascade="all, delete-orphan"
     )
-    mensajes: Mapped[list["MensajeChat"]] = relationship(
-        back_populates="usuario", cascade="all, delete-orphan"
-    )
-    juegos_vistos: Mapped[list["JuegoVisto"]] = relationship(
-        back_populates="usuario", cascade="all, delete-orphan"
-    )
 
 
 class CodigoOTP(Base):
@@ -360,40 +354,3 @@ class LugarGuardado(Base):
     fecha_creacion: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     usuario: Mapped["Usuario"] = relationship(back_populates="lugares")
-
-
-# ==========================
-# OPCIONALES (Chat y Juegos)
-# ==========================
-
-class MensajeChat(Base):
-    __tablename__ = "mensajes_chat"
-    __table_args__ = (
-        CheckConstraint("rol IN ('usuario', 'asistente')", name="ck_chat_rol"),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
-    usuario_id: Mapped[int] = mapped_column(
-        ForeignKey("usuarios.id", ondelete="CASCADE"), nullable=False, index=True
-    )
-    rol: Mapped[str] = mapped_column(String(10), nullable=False)
-    contenido: Mapped[str] = mapped_column(Text, nullable=False)
-    fecha: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
-
-    usuario: Mapped["Usuario"] = relationship(back_populates="mensajes")
-
-
-class JuegoVisto(Base):
-    __tablename__ = "juegos_vistos"
-    __table_args__ = (
-        UniqueConstraint("usuario_id", "juego", name="uq_juego_usuario"),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
-    usuario_id: Mapped[int] = mapped_column(
-        ForeignKey("usuarios.id", ondelete="CASCADE"), nullable=False
-    )
-    juego: Mapped[str] = mapped_column(String(50), nullable=False)
-    fecha: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
-
-    usuario: Mapped["Usuario"] = relationship(back_populates="juegos_vistos")
